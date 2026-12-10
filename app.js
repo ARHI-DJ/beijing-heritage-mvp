@@ -13,6 +13,20 @@ const officialSources = {
     url: "https://ghzrzyw.beijing.gov.cn/zhengwuxinxi/tzgg/sj/202506/t20250625_4124771.html",
     pdf: "https://ghzrzyw.beijing.gov.cn/zhengwuxinxi/tzgg/sj/202506/P020250625583165896452.pdf"
   },
+  annual2023: {
+    label: "《2023年度北京历史文化名城保护大事记》及保护对象名录",
+    publisher: "北京市规划和自然资源委员会",
+    published: "2024-06-05",
+    url: "https://ghzrzyw.beijing.gov.cn/zhengwuxinxi/tzgg/sj/202406/t20240605_3705324.html",
+    pdf: "https://ghzrzyw.beijing.gov.cn/zhengwuxinxi/tzgg/sj/202406/P020240606371946533153.pdf"
+  },
+  annual2022: {
+    label: "《2022年度北京历史文化名城保护大事记》",
+    publisher: "北京市规划和自然资源委员会",
+    published: "2023-05-05",
+    url: "https://ghzrzyw.beijing.gov.cn/zhengwuxinxi/tzgg/sj/202305/t20230505_3087535.html",
+    pdf: "https://ghzrzyw.beijing.gov.cn/zhengwuxinxi/tzgg/sj/202305/P020230505549530227141.pdf"
+  },
   plan2030: {
     label: "《北京市“十五五”时期历史文化名城保护发展规划》",
     publisher: "北京市人民政府",
@@ -23,6 +37,22 @@ const officialSources = {
 
 // Official snapshot data from the annexes to the 2024 and 2025 annual reports.
 const annualData = [
+  {
+    year: 2022,
+    asOf: "2022-12",
+    traditionalPlaceNames: 598
+  },
+  {
+    year: 2023,
+    asOf: "2023-12",
+    worldHeritage: 7,
+    nationalProtected: 135,
+    municipalProtected: 257,
+    historicBuildings: 1056,
+    historicDistricts: 49,
+    traditionalVillages: 26,
+    traditionalPlaceNames: 1157
+  },
   {
     year: 2024,
     asOf: "2025-02",
@@ -47,10 +77,34 @@ const annualData = [
   }
 ];
 
-const datasetStart = "2024-01-01";
+const datasetStart = "2022-01-01";
 const datasetEnd = "2025-12-31";
 
 const cases = [
+  {
+    id: "tongxinghe-restoration",
+    year: 2022,
+    date: "2022-03",
+    theme: "保护更新",
+    location: "东城区",
+    title: "同兴和木器店：历史建筑保护修缮启动",
+    summary: "北京市历史建筑挂牌保护工作全面推进期间，同兴和木器店等试点开展保护修缮，为后续活化运营保留建筑本体与历史风貌。",
+    quote: "历史建筑挂牌、建档与修缮试点协同推进。",
+    result: "历史建筑修缮试点推进",
+    scene: "commerce",
+    image: "assets/cases/tongxinghe.jpg",
+    imageCaption: "同兴和木器店修缮前实景",
+    imageCredit: "图源：北京市东城区人民政府（2022）",
+    imageSourceUrl: "https://www.bjdch.gov.cn/ywdt/dcyw/202209/t20220906_2972116.html",
+    sourceUrl: officialSources.annual2022.pdf,
+    sourceName: officialSources.annual2022.label,
+    facts: [
+      ["官方发布日期", "2022 年 3 月"],
+      ["所在区域", "东城区"],
+      ["工作类型", "挂牌保护 / 修缮试点"],
+      ["后续进展", "2025 年修缮后投入运营"]
+    ]
+  },
   {
     id: "tongxinghe",
     year: 2025,
@@ -271,7 +325,7 @@ function getSelectedRecords() {
 }
 
 function getLatestSnapshot(records) {
-  return records.at(-1) || null;
+  return [...records].reverse().find((item) => Number.isFinite(item.historicBuildings)) || null;
 }
 
 function getPeriodCases() {
@@ -291,20 +345,27 @@ function getRangeLabel(records) {
 }
 
 function calculateDelta(records, key) {
-  if (!records.length) return { label: "暂无官方快照", value: 0 };
-  const current = records.at(-1);
+  const current = getLatestSnapshot(records);
+  if (!current || !Number.isFinite(current[key])) {
+    return { label: "当前快照未提供该指标", value: 0 };
+  }
   const currentIndex = annualData.findIndex((item) => item.year === current.year);
-  const previous = records.length > 1
-    ? records[0]
-    : currentIndex > 0
-      ? annualData[currentIndex - 1]
-      : null;
+  const selectedBaseline = records
+    .filter((item) => item.year < current.year && Number.isFinite(item[key]))
+    .at(0);
+  const previous = selectedBaseline || annualData
+    .slice(0, Math.max(0, currentIndex))
+    .reverse()
+    .find((item) => Number.isFinite(item[key]));
   if (!previous || previous[key] === current[key]) {
     return { label: previous ? `较 ${previous.year} 年度无变化` : "首个官方快照", value: 0 };
   }
   const value = ((current[key] - previous[key]) / previous[key]) * 100;
+  const baselineNote = records.length > 1 && records[0].year < previous.year
+    ? "（首个完整快照）"
+    : "";
   return {
-    label: `较 ${previous.year} 年度 ${value >= 0 ? "+" : ""}${value.toFixed(1)}%`,
+    label: `较 ${previous.year} 年度${baselineNote} ${value >= 0 ? "+" : ""}${value.toFixed(1)}%`,
     value
   };
 }
@@ -340,11 +401,17 @@ function metricCard(metric, index, records) {
   if (!current) return "";
   const delta = calculateDelta(records, metric.key);
   const isNeutralDelta = delta.label.includes("无变化") || delta.label.includes("首个");
-  const source = current.year === 2024 ? officialSources.annual2024 : officialSources.annual2025;
+  const source = current.year === 2023
+    ? officialSources.annual2023
+    : current.year === 2024
+      ? officialSources.annual2024
+      : officialSources.annual2025;
   const currentIndex = annualData.findIndex((item) => item.year === current.year);
-  const values = records.length > 1
-    ? records.map((item) => item[metric.key])
-    : annualData.slice(Math.max(0, currentIndex - 1), currentIndex + 1).map((item) => item[metric.key]);
+  const values = (records.length > 1
+    ? records
+    : annualData.slice(Math.max(0, currentIndex - 1), currentIndex + 1))
+    .map((item) => item[metric.key])
+    .filter(Number.isFinite);
 
   return `
     <article class="metric-card">
@@ -401,10 +468,10 @@ function renderMetrics(totals, records, periodCases) {
   }
 
   const metrics = [
+    { label: "传统地名", key: "traditionalPlaceNames", unit: "个" },
+    { label: "世界文化遗产", key: "worldHeritage", unit: "项" },
     { label: "历史建筑", key: "historicBuildings", unit: "处/栋" },
-    { label: "历史文化街区", key: "historicDistricts", unit: "片" },
-    { label: "中国传统村落", key: "traditionalVillages", unit: "处" },
-    { label: "传统地名", key: "traditionalPlaceNames", unit: "个" }
+    { label: "历史文化街区", key: "historicDistricts", unit: "片" }
   ];
 
   dom.metricGrid.innerHTML = metrics
@@ -419,6 +486,57 @@ function renderTrendChart(records) {
     dom.trendTitle.textContent = "暂无可用数据";
     dom.trendCaption.textContent = "官方公开资料";
     dom.chartFootnoteText.textContent = "请调整时段或切换到案例模式。";
+    return;
+  }
+
+  const trendRecords = records.filter((item) => Number.isFinite(item.traditionalPlaceNames));
+  if (trendRecords.length >= 2) {
+    const chartWidth = 820;
+    const chartHeight = 300;
+    const padding = { top: 34, right: 42, bottom: 44, left: 54 };
+    const innerWidth = chartWidth - padding.left - padding.right;
+    const innerHeight = chartHeight - padding.top - padding.bottom;
+    const values = trendRecords.map((item) => item.traditionalPlaceNames);
+    const maxValue = Math.max(...values) * 1.12;
+    const xForIndex = (index) => padding.left + (index / (values.length - 1)) * innerWidth;
+    const yForValue = (value) => padding.top + innerHeight - (value / maxValue) * innerHeight;
+    const points = values.map((value, index) => [xForIndex(index), yForValue(value)]);
+    const line = points.map(([x, y], index) => `${index === 0 ? "M" : "L"} ${x.toFixed(1)} ${y.toFixed(1)}`).join(" ");
+    const area = `${line} L ${points.at(-1)[0].toFixed(1)} ${padding.top + innerHeight} L ${points[0][0].toFixed(1)} ${padding.top + innerHeight} Z`;
+    const grid = [0, 0.5, 1].map((ratio) => {
+      const y = padding.top + innerHeight * ratio;
+      const value = Math.round(maxValue * (1 - ratio));
+      return `<line class="chart-grid-line" x1="${padding.left}" y1="${y}" x2="${chartWidth - padding.right}" y2="${y}"></line>
+        <text class="chart-axis-label" x="${padding.left - 12}" y="${y + 3}" text-anchor="end">${formatInteger(value)}</text>`;
+    }).join("");
+    const labels = trendRecords.map((item, index) => `
+      <text class="chart-axis-label" x="${xForIndex(index)}" y="${chartHeight - 14}" text-anchor="middle">${item.year}</text>
+      <text class="chart-value-label" x="${xForIndex(index)}" y="${points[index][1] - 12}" text-anchor="middle">${formatInteger(values[index])}</text>
+    `).join("");
+    const dots = points.map(([x, y], index) => `
+      <circle class="chart-point" cx="${x}" cy="${y}" r="4.5">
+        <title>${trendRecords[index].year} 年：传统地名 ${formatInteger(values[index])} 个</title>
+      </circle>
+    `).join("");
+
+    dom.trendChart.innerHTML = `
+      <svg viewBox="0 0 ${chartWidth} ${chartHeight}" role="img" aria-labelledby="trendSvgTitle trendSvgDesc">
+        <title id="trendSvgTitle">传统地名保护名录数量变化</title>
+        <desc id="trendSvgDesc">展示 ${trendRecords[0].year} 至 ${trendRecords.at(-1).year} 年官方公布的传统地名保护名录数量。</desc>
+        ${grid}
+        ${labels}
+        <path class="chart-area-main" d="${area}"></path>
+        <path class="chart-line-main" d="${line}"></path>
+        ${dots}
+      </svg>
+    `;
+    dom.trendTitle.textContent = "传统地名保护名录变化";
+    dom.trendCaption.textContent = `${trendRecords[0].year}—${trendRecords.at(-1).year} · 单位：个`;
+    dom.chartFootnoteText.textContent = records[0]?.year === 2022
+      ? "2022 年仅公布传统地名相关快照；历史建筑等其他对象自 2023 年度起采用完整名录比较。"
+      : "展示所选时段内官方公布的传统地名保护名录数量，统计口径保持一致。";
+    dom.chartSourceLink.href = officialSources.annual2025.pdf;
+    dom.chartSourceLink.textContent = "来源：北京市规划和自然资源委员会 ↗";
     return;
   }
 
@@ -465,11 +583,13 @@ function renderTrendChart(records) {
   dom.chartSourceLink.textContent = `来源：${current.year} 年度保护对象名录 ↗`;
 }
 
-function renderDistricts() {
+function renderDistricts(records) {
+  const has2022 = records.some((item) => item.year === 2022);
   const sources = [
     { index: "01", label: "2025 年度名录", source: officialSources.annual2025 },
     { index: "02", label: "2024 年度名录", source: officialSources.annual2024 },
-    { index: "03", label: "十五五专项规划", source: officialSources.plan2030 }
+    { index: "03", label: "2023 年度名录", source: officialSources.annual2023 },
+    ...(has2022 ? [{ index: "04", label: "2022 年度大事记", source: officialSources.annual2022 }] : [])
   ];
   const title = document.querySelector(".district-title");
   if (title) {
@@ -490,18 +610,23 @@ function renderDistricts() {
 function renderInsight(totals, records) {
   const current = getLatestSnapshot(records);
   const currentIndex = current ? annualData.findIndex((item) => item.year === current.year) : -1;
-  const previous = currentIndex > 0 ? annualData[currentIndex - 1] : null;
+  const selectedBaseline = records
+    .filter((item) => current && item.year < current.year && Number.isFinite(item.traditionalPlaceNames))
+    .at(0);
+  const previous = selectedBaseline || (currentIndex > 0
+    ? annualData.slice(0, currentIndex).reverse().find((item) => Number.isFinite(item.traditionalPlaceNames))
+    : null);
   if (current && previous && current.traditionalPlaceNames !== previous.traditionalPlaceNames) {
     const difference = current.traditionalPlaceNames - previous.traditionalPlaceNames;
     dom.growthNumber.textContent = `${difference >= 0 ? "+" : ""}${formatInteger(difference)}`;
     dom.growthNumber.nextElementSibling.textContent = "传统地名较上一版名录";
-    dom.insightCopy.textContent = `传统地名由 ${formatInteger(previous.traditionalPlaceNames)} 个增至 ${formatInteger(current.traditionalPlaceNames)} 个，反映保护对象认定与名录更新持续推进。`;
+    dom.insightCopy.textContent = `传统地名由 ${previous.year} 年的 ${formatInteger(previous.traditionalPlaceNames)} 个增至 ${current.year} 年的 ${formatInteger(current.traditionalPlaceNames)} 个，反映保护对象认定与名录更新持续推进。`;
   } else {
     dom.growthNumber.textContent = current ? `${current.worldHeritage}` : "—";
     dom.growthNumber.nextElementSibling.textContent = "世界文化遗产";
     dom.insightCopy.textContent = "北京中轴线于 2024 年列入《世界遗产名录》。官方资料显示，北京世界文化遗产数量达到 8 项。";
   }
-  renderDistricts();
+  renderDistricts(records);
 }
 
 function renderSummary(totals, records, periodCases) {
@@ -517,8 +642,12 @@ function renderSummary(totals, records, periodCases) {
   dom.heroSummary.textContent = current ? `官方数据截至 ${current.asOf}` : "案例资料专题";
   dom.reportRange.textContent = `${dateDisplay(state.start, true)} — ${dateDisplay(state.end, true)}`;
   dom.exportRange.textContent = dom.reportRange.textContent;
+  const firstAvailableYear = records[0]?.year;
+  const coverageNote = current && firstAvailableYear && firstAvailableYear > startYear
+    ? ` · 官方快照覆盖 ${firstAvailableYear}—${current.year}`
+    : "";
   dom.rangeCaption.textContent = current
-    ? `筛选时段：${dateDisplay(state.start)} — ${dateDisplay(state.end)} · 最新快照截至 ${current.asOf}`
+    ? `筛选时段：${dateDisplay(state.start)} — ${dateDisplay(state.end)} · 最新快照截至 ${current.asOf}${coverageNote}`
     : `筛选时段：${dateDisplay(state.start)} — ${dateDisplay(state.end)} · 暂无指标快照`;
 
   if (state.scene === "cases") {
@@ -540,8 +669,11 @@ function renderSummary(totals, records, periodCases) {
     ? `截至 ${current.asOf}，北京共有世界文化遗产 ${current.worldHeritage} 项、历史建筑 ${formatInteger(current.historicBuildings)} 处/栋、历史文化街区 ${current.historicDistricts} 片。`
     : "暂无可用指标快照。";
   dom.availableStatus.classList.remove("case-mode");
+  const coverageLabel = firstAvailableYear === current?.year
+    ? `${current.year} 年度快照`
+    : `${firstAvailableYear}—${current?.year} 可比快照`;
   dom.availableStatus.innerHTML = current
-    ? `<span class="status-dot"></span>官方公开数据 · 截至 ${current.asOf}`
+    ? `<span class="status-dot"></span>官方公开数据 · ${coverageLabel}`
     : `<span class="status-dot"></span>暂无官方指标快照`;
 }
 
@@ -947,10 +1079,10 @@ function getExportModel() {
         { label: "官方资料来源", value: 2, unit: "份" }
       ]
     : [
+        { label: "传统地名", value: formatInteger(current?.traditionalPlaceNames || 0), unit: "个" },
+        { label: "世界文化遗产", value: formatInteger(current?.worldHeritage || 0), unit: "项" },
         { label: "历史建筑", value: formatInteger(current?.historicBuildings || 0), unit: "处/栋" },
-        { label: "历史文化街区", value: formatInteger(current?.historicDistricts || 0), unit: "片" },
-        { label: "中国传统村落", value: formatInteger(current?.traditionalVillages || 0), unit: "处" },
-        { label: "传统地名", value: formatInteger(current?.traditionalPlaceNames || 0), unit: "个" }
+        { label: "历史文化街区", value: formatInteger(current?.historicDistricts || 0), unit: "片" }
       ];
 
   const snapshotRows = [
@@ -994,6 +1126,8 @@ function getExportModel() {
     sources: [
       `${officialSources.annual2025.label}：${officialSources.annual2025.url}`,
       `${officialSources.annual2024.label}：${officialSources.annual2024.url}`,
+      `${officialSources.annual2023.label}：${officialSources.annual2023.url}`,
+      `${officialSources.annual2022.label}：${officialSources.annual2022.url}`,
       `${officialSources.plan2030.label}：${officialSources.plan2030.url}`,
       "指标为公开名录中的存量数据；原文与 PDF 附件为准。"
     ],

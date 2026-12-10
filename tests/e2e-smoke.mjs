@@ -44,7 +44,7 @@ await page.waitForTimeout(300);
 await check("官方指标数据", async () => {
   assert.equal(await page.title(), "北京名城体检 · 官方公开数据 MVP");
   const metrics = await page.locator(".metric-value strong").allTextContents();
-  assert.deepEqual(metrics, ["1,056", "49", "26", "2,045"]);
+  assert.deepEqual(metrics, ["2,045", "8", "1,056", "49"]);
   await page.getByText("北京市规划和自然资源委员会", { exact: true }).first().waitFor();
 });
 
@@ -88,17 +88,27 @@ await check("快捷时段切换", async () => {
   await page.locator('button[data-period="1y"]').click();
   assert.match(await page.locator("#heroRange").innerText(), /2025/);
   assert.equal(await page.locator(".case-card").count(), 3);
+  assert.match(await page.locator(".metric-delta").first().innerText(), /2024.*29\.6%/);
+  assert.equal(await page.locator("#trendTitle").innerText(), "保护对象存量结构");
 
   await page.locator('button[data-period="3y"]').click();
   assert.match(await page.locator("#heroRange").innerText(), /2023\s*—\s*2025/);
   assert.equal(await page.locator(".case-card").count(), 5);
+  assert.match(await page.locator(".metric-delta").first().innerText(), /2023.*76\.8%/);
+  assert.equal(await page.locator("#trendTitle").innerText(), "传统地名保护名录变化");
+
+  await page.locator('button[data-period="5y"]').click();
+  assert.match(await page.locator("#heroRange").innerText(), /2021\s*—\s*2025/);
+  assert.equal(await page.locator(".case-card").count(), 6);
+  assert.match(await page.locator(".metric-delta").first().innerText(), /2022.*242\.0%/);
+  assert.match(await page.locator("#rangeCaption").innerText(), /官方快照覆盖 2022—2025/);
 });
 
 await check("自定义日期与官方快照", async () => {
   await page.locator("#startDate").fill("2024-01-01");
   await page.locator("#endDate").fill("2024-12-31");
   await page.locator("#applyDate").click();
-  assert.equal(await page.locator(".metric-value strong").nth(3).innerText(), "1,578");
+  assert.equal(await page.locator(".metric-value strong").first().innerText(), "1,578");
   assert.match(await page.locator("#rangeCaption").innerText(), /2024\.12\.31/);
 });
 
