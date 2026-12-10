@@ -347,7 +347,7 @@ function metricCard(metric, index, records) {
     : annualData.slice(Math.max(0, currentIndex - 1), currentIndex + 1).map((item) => item[metric.key]);
 
   return `
-    <article class="metric-card ${index === 0 ? "featured" : ""}">
+    <article class="metric-card">
       <div class="metric-head">
         <span class="metric-label">${metric.label}</span>
       </div>
@@ -378,7 +378,7 @@ function renderCaseModeMetrics(periodCases) {
   ];
 
   dom.metricGrid.innerHTML = metrics.map((metric, index) => `
-    <article class="metric-card ${index === 0 ? "featured" : ""}">
+    <article class="metric-card">
       <div class="metric-head">
         <span class="metric-label">${metric.label}</span>
       </div>
@@ -507,8 +507,13 @@ function renderInsight(totals, records) {
 function renderSummary(totals, records, periodCases) {
   const current = getLatestSnapshot(records);
   const rangeLabel = getRangeLabel(records);
+  const startYear = Number(state.start.slice(0, 4));
+  const endYear = Number(state.end.slice(0, 4));
+  const selectedRangeLabel = startYear === endYear
+    ? `${endYear} 年度`
+    : `${startYear} — ${endYear}`;
 
-  dom.heroRange.textContent = rangeLabel.replace(" 年度快照", " 年度");
+  dom.heroRange.textContent = records.length ? selectedRangeLabel : rangeLabel;
   dom.heroSummary.textContent = current ? `官方数据截至 ${current.asOf}` : "案例资料专题";
   dom.reportRange.textContent = `${dateDisplay(state.start, true)} — ${dateDisplay(state.end, true)}`;
   dom.exportRange.textContent = dom.reportRange.textContent;

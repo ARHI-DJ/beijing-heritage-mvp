@@ -856,19 +856,12 @@ input:focus-visible {
   border-right: 0;
 }
 
-.metric-card:hover {
+.metric-card:hover,
+.metric-card:focus-within {
   z-index: 2;
-  background: var(--surface-strong);
-  transform: translateY(-4px);
-}
-
-.metric-card.featured {
   color: #fff8eb;
   background: var(--red);
-}
-
-.metric-card.featured:hover {
-  background: var(--red-dark);
+  transform: translateY(-4px);
 }
 
 .metric-head {
@@ -884,7 +877,8 @@ input:focus-visible {
   letter-spacing: 0;
 }
 
-.metric-card.featured .metric-label {
+.metric-card:hover .metric-label,
+.metric-card:focus-within .metric-label {
   color: rgba(255, 248, 235, 0.74);
 }
 
@@ -894,7 +888,8 @@ input:focus-visible {
   font-size: 11px;
 }
 
-.metric-card.featured .metric-index {
+.metric-card:hover .metric-index,
+.metric-card:focus-within .metric-index {
   color: rgba(255, 248, 235, 0.55);
 }
 
@@ -919,7 +914,8 @@ input:focus-visible {
   font-size: 11px;
 }
 
-.metric-card.featured .metric-value span {
+.metric-card:hover .metric-value span,
+.metric-card:focus-within .metric-value span {
   color: rgba(255, 248, 235, 0.7);
 }
 
@@ -932,7 +928,8 @@ input:focus-visible {
   font-size: 10px;
 }
 
-.metric-card.featured .metric-delta {
+.metric-card:hover .metric-delta,
+.metric-card:focus-within .metric-delta {
   color: #f5d8b7;
 }
 
@@ -947,7 +944,8 @@ input:focus-visible {
   font-size: 10px;
 }
 
-.metric-card.featured .delta-arrow {
+.metric-card:hover .delta-arrow,
+.metric-card:focus-within .delta-arrow {
   color: var(--red-dark);
   background: #f5d8b7;
 }
@@ -976,11 +974,13 @@ input:focus-visible {
   text-underline-offset: 3px;
 }
 
-.metric-card.featured .metric-source {
+.metric-card:hover .metric-source,
+.metric-card:focus-within .metric-source {
   color: #f3d7bd;
 }
 
-.metric-card.featured .metric-source:hover {
+.metric-card:hover .metric-source:hover,
+.metric-card:focus-within .metric-source:hover {
   color: #fff8eb;
 }
 
@@ -1000,11 +1000,13 @@ input:focus-visible {
   fill: rgba(36, 79, 69, 0.08);
 }
 
-.metric-card.featured .spark-line {
+.metric-card:hover .spark-line,
+.metric-card:focus-within .spark-line {
   stroke: #f5d8b7;
 }
 
-.metric-card.featured .spark-area {
+.metric-card:hover .spark-area,
+.metric-card:focus-within .spark-area {
   fill: rgba(245, 216, 183, 0.12);
 }
 
@@ -1432,22 +1434,12 @@ input:focus-visible {
   background: var(--red);
 }
 
-.theme-card:first-child {
-  color: #fff8eb;
-  background: var(--red);
-}
-
-.theme-card:first-child:hover {
-  background: var(--red-dark);
-}
-
 .theme-number {
   color: var(--muted);
   font-family: var(--display);
   font-size: 11px;
 }
 
-.theme-card:first-child .theme-number,
 .theme-card:hover .theme-number {
   color: rgba(255, 248, 235, 0.58);
 }
@@ -1479,7 +1471,6 @@ input:focus-visible {
   font-size: 9px;
 }
 
-.theme-card:first-child .theme-value span,
 .theme-card:hover .theme-value span {
   color: rgba(255, 248, 235, 0.58);
 }
@@ -1491,7 +1482,6 @@ input:focus-visible {
   line-height: 1.7;
 }
 
-.theme-card:first-child .theme-desc,
 .theme-card:hover .theme-desc {
   color: rgba(255, 248, 235, 0.7);
 }
@@ -1511,12 +1501,10 @@ input:focus-visible {
   background: var(--red);
 }
 
-.theme-card:first-child .theme-progress,
 .theme-card:hover .theme-progress {
   background: rgba(255, 255, 255, 0.18);
 }
 
-.theme-card:first-child .theme-progress span,
 .theme-card:hover .theme-progress span {
   background: #f2d6b5;
 }

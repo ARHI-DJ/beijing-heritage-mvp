@@ -44,6 +44,7 @@ pnpm-debug.log*
 
 # Local preview and test artifacts
 test-output.*
+test-artifacts/
 .edge-profile*/
 demo-*.png
 
