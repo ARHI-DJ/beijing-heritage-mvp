@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="基于北京市官方公开数据的北京历史文化名城保护对象体检 MVP" />
+  <title>北京名城体检 · 官方公开数据 MVP</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar" id="top">
+      <a class="brand" href="#top" aria-label="返回首页">
+        <span class="brand-seal">名</span>
+        <span class="brand-copy">
+          <strong>北京名城体检</strong>
+          <small>BEIJING HERITAGE REVIEW PLATFORM</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="主导航">
+        <a class="active" href="#overview">成效看板</a>
+        <a href="#themes">对象家底</a>
+        <a href="#cases">名城案例</a>
+        <a href="#report">报告中心</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="demo-badge">官方数据</span>
+        <button class="text-button" id="presentationButton" type="button">
+          演示模式
+          <span aria-hidden="true">↗</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="overview" aria-labelledby="heroTitle">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="eyebrow-line"></span>
+            北京历史文化名城保护体检
+          </div>
+          <h1 id="heroTitle">
+            北京历史文化名城
+            <br />
+            保护工作体检
+          </h1>
+          <p class="hero-lead">
+            依据北京市官方公开名录和年度项目资料，集中查看保护对象家底，
+            并按所选时段生成可追溯的汇报成果。
+          </p>
+          <div class="hero-meta" aria-live="polite">
+            <span class="current-range" id="heroRange">2025 年度快照</span>
+            <span class="meta-divider"></span>
+            <span id="heroSummary">官方数据截至 2025.12</span>
+          </div>
+          <a class="primary-link" href="#analysis">
+            查看本时段数据
+            <span class="link-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-orbit orbit-one"></div>
+          <div class="hero-orbit orbit-two"></div>
+          <div class="city-watermark">北京</div>
+          <div class="axis-line"></div>
+          <div class="city-skyline">
+            <span class="wall wall-left"></span>
+            <span class="wall wall-right"></span>
+            <span class="gate gate-one"></span>
+            <span class="gate gate-two"></span>
+            <span class="roof roof-one"></span>
+            <span class="roof roof-two"></span>
+            <span class="roof roof-three"></span>
+          </div>
+          <div class="seal-note">
+            <span>古今</span>
+            <span>共生</span>
+          </div>
+          <div class="data-stamp">
+            <small>数据说明</small>
+            <strong>官方公开数据</strong>
+            <span>来源可追溯</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="control-dock" aria-label="时段与场景筛选">
+        <div class="dock-row">
+          <div class="preset-group" role="group" aria-label="快捷时段">
+            <button class="preset-button active" data-period="1y" type="button">近一年</button>
+            <button class="preset-button" data-period="3y" type="button">近三年</button>
+            <button class="preset-button" data-period="5y" type="button">近五年</button>
+          </div>
+
+          <div class="custom-range">
+            <label>
+              <span class="sr-only">开始日期</span>
+              <input id="startDate" type="date" min="2024-01-01" max="2025-12-31" value="2025-01-01" />
+            </label>
+            <span class="range-dash" aria-hidden="true">—</span>
+            <label>
+              <span class="sr-only">结束日期</span>
+              <input id="endDate" type="date" min="2024-01-01" max="2025-12-31" value="2025-12-31" />
+            </label>
+            <button class="apply-button" id="applyDate" type="button">应用</button>
+          </div>
+
+          <div class="scene-switch" role="group" aria-label="资料场景">
+            <span class="scene-label">浏览视图</span>
+            <button class="scene-button active" data-scene="data" type="button">官方指标</button>
+            <button class="scene-button" data-scene="cases" type="button">官方案例</button>
+          </div>
+        </div>
+
+        <div class="dock-meta">
+          <div class="available-status" id="availableStatus">
+            <span class="status-dot"></span>
+            官方公开数据 · 可追溯
+          </div>
+          <span id="rangeCaption">筛选时段：2025.01.01 — 2025.12.31 · 最新快照截至 2025.12</span>
+          <span>数据核验：2026.12.10</span>
+        </div>
+      </section>
+
+      <section class="source-banner" aria-labelledby="sourceBannerTitle">
+        <div class="source-banner-label">
+          <span class="source-banner-mark" aria-hidden="true">源</span>
+          <div>
+            <span id="sourceBannerTitle">数据来源</span>
+            <strong>北京市规划和自然资源委员会</strong>
+          </div>
+        </div>
+        <p>
+          指标取自《2025年度北京历史文化名城保护大事记》保护对象名录，统计截至 2025 年 12 月；
+          案例取自北京市官方年度发布。
+        </p>
+        <div class="source-banner-links">
+          <span>官方原文</span>
+          <a href="https://ghzrzyw.beijing.gov.cn/zhengwuxinxi/tzgg/sj/202606/t20260609_4692663.html" target="_blank" rel="noopener noreferrer">2025 年度发布页 ↗</a>
+          <a href="https://ghzrzyw.beijing.gov.cn/zhengwuxinxi/tzgg/sj/202606/P020260609539051965696.pdf" target="_blank" rel="noopener noreferrer">保护对象名录 PDF ↗</a>
+        </div>
+      </section>
+
+      <section class="summary-section content-section" aria-labelledby="summaryTitle">
+            <div class="section-kicker">数据摘要</div>
+        <div class="summary-grid">
+          <div>
+            <h2 id="summaryTitle">名城保护家底，清晰可查</h2>
+            <p class="summary-copy" id="summaryCopy">
+              本页数据来自北京市规划和自然资源委员会发布的年度名城保护大事记及保护对象名录。指标展示官方认定和公布的存量家底，不与项目数量或投资额混算。
+            </p>
+          </div>
+          <div class="summary-note">
+            <p id="summaryInsight">
+              截至 2025 年 12 月，北京共有世界文化遗产 8 项、
+              历史建筑 1,056 处/栋、历史文化街区 49 片。
+            </p>
+            <span class="note-caption">依据官方名录快照自动汇总</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="metrics-section content-section" aria-label="核心指标">
+        <div class="metric-grid" id="metricGrid"></div>
+      </section>
+
+      <section class="analysis-section content-section" id="analysis" aria-labelledby="analysisTitle">
+        <div class="section-heading">
+          <div>
+            <div class="section-kicker">保护对象</div>
+            <h2 id="analysisTitle">保护对象家底</h2>
+          </div>
+          <div class="chart-legend" aria-label="图例">
+            <span><i class="legend-mark line"></i>官方名录数据</span>
+            <span><i class="legend-mark area"></i>截至 2025.12</span>
+          </div>
+        </div>
+
+        <div class="analysis-grid">
+          <article class="panel trend-panel" id="trendPanel">
+            <div class="panel-header">
+              <div>
+                <span class="panel-label">存量结构</span>
+                <h3 id="trendTitle">保护对象存量结构</h3>
+              </div>
+              <span class="panel-unit" id="trendCaption">官方名录 · 截至 2025.12</span>
+            </div>
+            <div class="chart-wrap" id="trendChart" aria-live="polite"></div>
+            <div class="chart-footnote">
+              <span class="footnote-dot"></span>
+              <span id="chartFootnoteText">各类保护对象的认定单位和统计范围不同，条形采用平方根比例，仅用于同屏观察数量级，不能相加。</span>
+              <a class="chart-source-link" id="chartSourceLink" href="https://ghzrzyw.beijing.gov.cn/zhengwuxinxi/tzgg/sj/202606/P020260609539051965696.pdf" target="_blank" rel="noopener noreferrer">
+                来源：2025 年度保护对象名录 ↗
+              </a>
+            </div>
+          </article>
+
+          <aside class="panel insight-panel">
+            <div class="insight-topline">
+              <span>阶段观察</span>
+              <span>官方名录</span>
+            </div>
+            <div class="insight-number">
+              <strong id="growthNumber">+467</strong>
+              <span>传统地名较上一版名录</span>
+            </div>
+            <p class="insight-copy" id="insightCopy">
+              传统地名由 1,578 个增至 2,045 个，反映保护对象认定与名录更新持续推进。
+            </p>
+            <div class="insight-rule"></div>
+            <div class="district-title">
+              <span>官方资料来源</span>
+              <span>可追溯</span>
+            </div>
+            <div class="district-bars" id="districtBars"></div>
+          </aside>
+        </div>
+
+        <div class="no-data-panel panel" id="noDataPanel" hidden>
+          <div class="no-data-copy">
+            <span class="panel-label">资料模式</span>
+            <h3>本时段指标尚未完整归集</h3>
+            <p>
+              页面已切换为案例成效展示。正式版将保留时段口径，并以案例、图片和来源说明补充阶段工作。
+            </p>
+          </div>
+          <div class="no-data-mosaic" id="miniCaseMosaic"></div>
+        </div>
+      </section>
+
+      <section class="themes-section content-section" id="themes" aria-labelledby="themesTitle">
+        <div class="section-heading themes-heading">
+          <div>
+            <div class="section-kicker">分类数据</div>
+            <h2 id="themesTitle">五类保护对象</h2>
+          </div>
+          <p>
+            以官方公开名录为准，展示世界遗产、文保单位、历史建筑、历史文化街区和传统村落的存量数据。
+            <a class="section-source-link" href="https://ghzrzyw.beijing.gov.cn/zhengwuxinxi/tzgg/sj/202606/P020260609539051965696.pdf" target="_blank" rel="noopener noreferrer">查看保护对象名录 ↗</a>
+          </p>
+        </div>
+        <div class="theme-grid" id="themeGrid"></div>
+      </section>
+
+      <section class="cases-section content-section" id="cases" aria-labelledby="casesTitle">
+        <div class="section-heading case-heading">
+          <div>
+            <div class="section-kicker">项目案例</div>
+            <h2 id="casesTitle">官方发布的名城案例</h2>
+          </div>
+          <div class="case-counter">
+            <strong id="caseCount">05</strong>
+            <span>个官方案例</span>
+          </div>
+        </div>
+
+        <div class="case-filters" id="caseFilters" role="group" aria-label="案例主题筛选">
+          <button class="filter-chip active" data-filter="全部" type="button">全部</button>
+          <button class="filter-chip" data-filter="保护更新" type="button">保护更新</button>
+          <button class="filter-chip" data-filter="活化利用" type="button">活化利用</button>
+          <button class="filter-chip" data-filter="文化传播" type="button">文化传播</button>
+        </div>
+
+        <div class="case-grid" id="caseGrid"></div>
+      </section>
+
+      <section class="report-section content-section" id="report" aria-labelledby="reportTitle">
+        <div class="report-orbit" aria-hidden="true"></div>
+        <div class="report-copy">
+          <div class="report-kicker">成果生成</div>
+          <h2 id="reportTitle">把这份名城家底，<br />变成一份可核验的成果。</h2>
+          <p>
+            基于当前官方数据快照，一键生成保护对象家底汇报或专题报告。
+            指标、案例与政府网站来源随文件一并导出。
+          </p>
+          <div class="report-range">
+            <span>当前生成范围</span>
+            <strong id="reportRange">2021.01 — 2025.12</strong>
+          </div>
+        </div>
+        <div class="report-actions">
+          <button class="export-button ppt-export" data-export="ppt" type="button">
+            <span class="export-icon" aria-hidden="true">P</span>
+            <span>
+              <strong>一键生成 PPT</strong>
+              <small>8 页官方数据汇报 · 下载标准 PPTX</small>
+            </span>
+            <span class="round-arrow" aria-hidden="true">→</span>
+          </button>
+          <button class="export-button report-export" data-export="report" type="button">
+            <span class="export-icon" aria-hidden="true">R</span>
+            <span>
+              <strong>一键生成报告</strong>
+              <small>保护对象家底报告 · 下载标准 DOCX</small>
+            </span>
+            <span class="round-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="sources-section content-section" aria-labelledby="sourcesTitle">
+        <div>
+          <div class="section-kicker">资料来源</div>
+          <h2 id="sourcesTitle">资料与口径</h2>
+        </div>
+        <div class="source-grid">
+          <div>
+            <span>主要来源</span>
+            <p>
+              <a href="https://ghzrzyw.beijing.gov.cn/zhengwuxinxi/tzgg/sj/202606/t20260609_4692663.html" target="_blank" rel="noopener noreferrer">2025 年度北京历史文化名城保护大事记</a>、
+              <a href="https://ghzrzyw.beijing.gov.cn/zhengwuxinxi/tzgg/sj/202506/t20250625_4124771.html" target="_blank" rel="noopener noreferrer">2024 年度大事记</a>
+              及北京市规划和自然资源委员会公开发布的保护对象名录。
+            </p>
+          </div>
+          <div>
+            <span>统计口径</span>
+            <p>指标采用官方名录中的存量数据，2025 年版统计截至 2025 年 12 月；不同类型保护对象单位不同，不作合计。</p>
+          </div>
+          <div>
+            <span>使用说明</span>
+            <p>页面用于 MVP 展示，案例文字由官方年度发布整理；数据引用请以政府网站原文和 PDF 附件为准。</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-brand">
+        <span class="brand-seal small">名</span>
+        <span>北京名城体检 · MVP 1.0</span>
+      </div>
+      <span>2026 / WORKSPACE VERSION 1.0</span>
+    </footer>
+  </div>
+
+  <div class="modal-backdrop" id="caseModal" hidden>
+    <article class="case-modal" role="dialog" aria-modal="true" aria-labelledby="caseModalTitle">
+      <button class="modal-close" data-close-modal="caseModal" type="button" aria-label="关闭案例详情">×</button>
+      <div class="case-modal-visual" id="caseModalVisual"></div>
+      <div class="case-modal-copy">
+        <div class="modal-kicker" id="caseModalMeta"></div>
+        <h2 id="caseModalTitle"></h2>
+        <p class="case-modal-summary" id="caseModalSummary"></p>
+        <div class="case-observation-label">案例要点</div>
+        <blockquote id="caseModalQuote"></blockquote>
+        <div class="case-facts" id="caseFacts"></div>
+        <div class="case-source-actions">
+          <a class="case-source-link" id="caseOfficialLink" href="#" target="_blank" rel="noopener noreferrer">
+            查看案例来源
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a class="case-source-link image-source" id="caseImageSourceLink" href="#" target="_blank" rel="noopener noreferrer">
+            查看图片出处
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <div class="case-source-note">案例文字依据官方年度发布整理 · 图片出处已在封面和上方链接标注</div>
+      </div>
+    </article>
+  </div>
+
+  <div class="modal-backdrop export-backdrop" id="exportModal" hidden>
+    <section class="export-modal" role="dialog" aria-modal="true" aria-labelledby="exportModalTitle">
+      <button class="modal-close" data-close-modal="exportModal" type="button" aria-label="关闭生成中心">×</button>
+
+      <div class="export-sidebar">
+        <div class="export-sidebar-brand">
+          <span class="brand-seal small">名</span>
+          <span>成果生成中心</span>
+        </div>
+        <div class="export-tabs" role="tablist" aria-label="导出格式">
+          <button class="export-tab active" data-export-tab="ppt" role="tab" aria-selected="true" type="button">
+            <span class="tab-index">01</span>
+            <span>
+              <strong>工作汇报 PPT</strong>
+              <small>8 页 · 视觉化表达</small>
+            </span>
+          </button>
+          <button class="export-tab" data-export-tab="report" role="tab" aria-selected="false" type="button">
+            <span class="tab-index">02</span>
+            <span>
+              <strong>成效报告</strong>
+              <small>7 章 · 可编辑文本</small>
+            </span>
+          </button>
+        </div>
+        <div class="export-scope">
+          <span>生成范围</span>
+          <strong id="exportRange">2021.01 — 2025.12</strong>
+        </div>
+      </div>
+
+      <div class="export-main">
+        <div class="export-heading">
+          <div>
+            <div class="section-kicker">生成设置</div>
+            <h2 id="exportModalTitle">生成当前时段工作汇报</h2>
+          </div>
+          <span class="export-format" id="exportFormat">PPTX</span>
+        </div>
+
+        <div class="export-workspace">
+          <div class="export-checklist">
+            <h3>将自动包含</h3>
+            <ul id="exportChecklist">
+              <li>当前时段核心指标</li>
+              <li>年度变化与重点观察</li>
+              <li>五个名城工作维度</li>
+              <li>阶段典型案例</li>
+              <li>资料来源与统计口径</li>
+            </ul>
+            <div class="template-note">
+              <span>模板</span>
+              <strong>北京名城 · 年度成效</strong>
+              <small>基于当前筛选结果动态填充</small>
+            </div>
+          </div>
+
+          <div class="export-preview" id="exportPreview" aria-live="polite"></div>
+        </div>
+
+        <div class="export-footer">
+          <div class="export-status" id="exportStatus">
+            <span class="status-dot"></span>
+            内容已准备就绪
+          </div>
+          <div class="export-footer-actions">
+            <button class="download-result-button" id="downloadResultButton" type="button" hidden>
+              下载 <span id="downloadFormatLabel">PPTX</span>
+            </button>
+            <button class="generate-button" id="generateButton" type="button">
+              <span id="generateButtonLabel">开始生成</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop generated-backdrop" id="generatedModal" hidden>
+    <section class="generated-modal" role="dialog" aria-modal="true" aria-labelledby="generatedModalTitle">
+      <div class="generated-toolbar">
+        <div>
+          <span class="generated-kicker">GENERATED PREVIEW</span>
+          <h2 id="generatedModalTitle">成果预览</h2>
+        </div>
+        <div class="generated-actions">
+          <span id="generatedType">PPT · MVP 生成稿</span>
+          <button class="modal-close generated-close" data-close-modal="generatedModal" type="button" aria-label="关闭成果预览">×</button>
+        </div>
+      </div>
+      <iframe id="generatedFrame" title="生成的成果预览"></iframe>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <button class="presentation-exit" id="presentationExitButton" type="button">
+    退出演示
+    <span aria-hidden="true">×</span>
+  </button>
+
+  <script src="exporters.js?v=2"></script>
+  <script src="app.js"></script>
+</body>
+</html>
