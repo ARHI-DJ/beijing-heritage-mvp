@@ -1941,10 +1941,10 @@ input:focus-visible {
 .region-map-canvas {
   padding: 8px 16px 0;
   background:
-    radial-gradient(circle at 63% 36%, rgba(181, 138, 75, 0.1), transparent 24%),
-    linear-gradient(rgba(29, 37, 34, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(29, 37, 34, 0.025) 1px, transparent 1px);
-  background-size: auto, 32px 32px, 32px 32px;
+    radial-gradient(circle at 30% 35%, rgba(111, 143, 117, 0.16), transparent 34%),
+    radial-gradient(circle at 66% 72%, rgba(111, 157, 170, 0.13), transparent 28%),
+    radial-gradient(circle at 75% 28%, rgba(200, 154, 75, 0.12), transparent 25%),
+    #f5f1e8;
 }
 
 .region-map-svg {
@@ -1956,7 +1956,28 @@ input:focus-visible {
 }
 
 .region-map-district-base {
-  opacity: 0.94;
+  opacity: 0.86;
+}
+
+.map-terrain-lines,
+.map-water-lines {
+  fill: none;
+  pointer-events: none;
+}
+
+.map-terrain-lines {
+  stroke: rgba(86, 119, 91, 0.2);
+  stroke-width: 1.4;
+}
+
+.map-terrain-lines path:nth-child(n + 4) {
+  stroke: rgba(177, 137, 75, 0.2);
+}
+
+.map-water-lines {
+  stroke: rgba(89, 144, 162, 0.5);
+  stroke-width: 1.6;
+  stroke-dasharray: 5 4;
 }
 
 .region-map-region {
@@ -1964,8 +1985,8 @@ input:focus-visible {
 }
 
 .region-map-shape {
-  fill: var(--jade);
-  stroke: rgba(36, 79, 69, 0.38);
+  fill: var(--region-color);
+  stroke: color-mix(in srgb, var(--region-color) 58%, var(--ink));
   stroke-width: 1.2;
   transition: fill-opacity 180ms ease, stroke 180ms ease, stroke-width 180ms ease;
 }
@@ -1978,9 +1999,9 @@ input:focus-visible {
 }
 
 .region-map-region.selected .region-map-shape {
-  fill: var(--red);
-  fill-opacity: 0.24 !important;
-  stroke: var(--red);
+  fill: var(--region-color);
+  fill-opacity: 0.72 !important;
+  stroke: var(--red-dark);
   stroke-width: 2.6;
 }
 
@@ -2026,15 +2047,16 @@ input:focus-visible {
 }
 
 .map-axis-line {
-  stroke: var(--red);
-  stroke-width: 3;
+  stroke: var(--region-color);
+  stroke-width: 4;
   stroke-linecap: round;
+  stroke-dasharray: 8 4;
   pointer-events: none;
 }
 
 .map-axis-node {
-  fill: var(--surface);
-  stroke: var(--red);
+  fill: #fff8eb;
+  stroke: var(--region-color);
   stroke-width: 2;
   pointer-events: none;
 }
@@ -2047,8 +2069,56 @@ input:focus-visible {
 
 .axis-label,
 .axis-count {
-  fill: var(--red);
+  fill: #c85f25;
   text-anchor: start;
+}
+
+.map-cartography circle {
+  fill: rgba(246, 241, 232, 0.72);
+  stroke: rgba(47, 61, 54, 0.58);
+  stroke-width: 1;
+}
+
+.map-cartography text {
+  fill: #46534d;
+  font-family: var(--sans);
+  font-size: 7px;
+  text-anchor: middle;
+}
+
+.north-needle {
+  fill: #38463f;
+}
+
+.map-cartography line {
+  stroke: #46534d;
+  stroke-width: 1;
+}
+
+.map-theme-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 14px;
+  align-items: center;
+  padding: 9px 15px;
+  background: rgba(246, 241, 232, 0.64);
+  border-top: 1px solid var(--line);
+}
+
+.map-theme-legend span {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--ink-soft);
+  font-size: 8px;
+  white-space: nowrap;
+}
+
+.map-theme-legend i {
+  display: inline-block;
+  width: 16px;
+  height: 5px;
+  background: var(--legend-color);
 }
 
 .region-map-footnote {

@@ -438,6 +438,7 @@ const regionMapShapes = [
     labelY: 121,
     countX: 412,
     countY: 138,
+    color: "#c89a4b",
     path: "M 174 207 C 235 137 328 96 443 88 C 520 92 604 128 650 179 L 621 203 C 560 159 482 140 421 145 C 326 151 247 176 204 224 Z"
   },
   {
@@ -447,6 +448,7 @@ const regionMapShapes = [
     labelY: 299,
     countX: 267,
     countY: 316,
+    color: "#c97845",
     path: "M 226 290 C 251 272 284 273 305 292 L 321 318 L 290 337 L 251 327 L 224 310 Z"
   },
   {
@@ -456,6 +458,7 @@ const regionMapShapes = [
     labelY: 350,
     countX: 148,
     countY: 367,
+    color: "#6f8f75",
     path: "M 75 283 C 117 265 160 275 191 306 L 229 350 L 206 404 L 164 426 L 121 398 L 83 350 Z"
   },
   {
@@ -465,6 +468,7 @@ const regionMapShapes = [
     labelY: 362,
     countX: 465,
     countY: 379,
+    color: "#6f9daa",
     path: "M 395 322 C 432 325 460 345 482 376 L 511 429 L 475 444 L 445 394 C 428 359 403 342 371 331 Z"
   },
   {
@@ -474,6 +478,7 @@ const regionMapShapes = [
     labelY: 343,
     countX: 333,
     countY: 359,
+    color: "#a95543",
     path: "M 318 329 L 349 327 L 360 341 L 354 363 L 327 365 L 314 347 Z"
   },
   {
@@ -483,6 +488,7 @@ const regionMapShapes = [
     labelY: 314,
     countX: 382,
     countY: 330,
+    color: "#d46c2c",
     path: null
   }
 ];
@@ -930,9 +936,9 @@ function renderRegionMap(current, periodCases) {
           <line class="map-axis-hit" x1="340" y1="310" x2="340" y2="328"></line>
           <line class="map-axis-hit" x1="340" y1="366" x2="340" y2="375"></line>
           <rect class="map-axis-label-hit" x="362" y="292" width="86" height="46"></rect>
-          <line class="map-axis-line" x1="340" y1="310" x2="340" y2="375"></line>
-          <circle class="map-axis-node" cx="340" cy="310" r="4"></circle>
-          <circle class="map-axis-node" cx="340" cy="375" r="4"></circle>
+          <line class="map-axis-line" style="--region-color:${shape.color}" x1="340" y1="310" x2="340" y2="375"></line>
+          <circle class="map-axis-node" style="--region-color:${shape.color}" cx="340" cy="310" r="4"></circle>
+          <circle class="map-axis-node" style="--region-color:${shape.color}" cx="340" cy="375" r="4"></circle>
           <text class="region-map-label axis-label" x="${shape.labelX}" y="${shape.labelY}">${shape.label}</text>
           <text class="region-map-count axis-count" x="${shape.countX}" y="${shape.countY}">${count} 案例</text>
         </g>
@@ -941,7 +947,7 @@ function renderRegionMap(current, periodCases) {
     return `
       <g ${commonAttributes}>
         <title>${region.name}：${count} 个已收录官方案例</title>
-        <path class="region-map-shape" d="${shape.path}" fill-opacity="${opacityForCount(count)}"></path>
+        <path class="region-map-shape" style="--region-color:${shape.color}" d="${shape.path}" fill-opacity="${opacityForCount(count)}"></path>
         <text class="region-map-label" x="${shape.labelX}" y="${shape.labelY}">${shape.label}</text>
         <text class="region-map-count" x="${shape.countX}" y="${shape.countY}">${count} 案例</text>
       </g>
@@ -1019,8 +1025,41 @@ function renderRegionMap(current, periodCases) {
             <title id="regionMapTitle">北京历史文化名城重点区域官方案例关联示意地图</title>
             <desc id="regionMapDesc">在北京市行政区划简化底图上，呈现老城、三山五园、三条文化带和北京中轴线的官方案例关联数量，区域可点击筛选。</desc>
             <image class="region-map-district-base" href="assets/beijing-districts.svg" x="0" y="0" width="720" height="500"></image>
+            <g class="map-terrain-lines" aria-hidden="true">
+              <path d="M 146 105 C 232 73 344 80 429 118 C 493 148 545 163 622 154"></path>
+              <path d="M 108 167 C 205 119 315 126 421 168 C 498 198 566 205 645 194"></path>
+              <path d="M 82 231 C 166 186 263 193 349 226 C 436 259 520 256 626 237"></path>
+              <path d="M 73 306 C 151 278 225 297 284 340 C 343 383 425 393 510 371"></path>
+              <path d="M 95 381 C 165 355 232 369 286 405 C 340 440 399 451 469 438"></path>
+            </g>
+            <g class="map-water-lines" aria-hidden="true">
+              <path d="M 171 246 C 151 294 165 353 210 412 C 226 432 232 454 228 474"></path>
+              <path d="M 370 284 C 408 318 431 356 449 399 C 458 421 478 441 505 455"></path>
+              <path d="M 477 236 C 512 282 532 329 553 381 C 564 410 585 430 615 442"></path>
+            </g>
             ${mapRegions}
+            <g class="map-cartography" aria-hidden="true">
+              <g transform="translate(666 424)">
+                <circle r="21"></circle>
+                <path class="north-needle" d="M 0 -18 L 5 9 L 0 5 L -5 9 Z"></path>
+                <text y="-28">N</text>
+              </g>
+              <g transform="translate(494 454)">
+                <line x1="0" y1="0" x2="112" y2="0"></line>
+                <line x1="0" y1="-4" x2="0" y2="4"></line>
+                <line x1="56" y1="-4" x2="56" y2="4"></line>
+                <line x1="112" y1="-4" x2="112" y2="4"></line>
+                <text x="0" y="13">0</text>
+                <text x="50" y="13">10</text>
+                <text x="102" y="13">20 km</text>
+              </g>
+            </g>
           </svg>
+        </div>
+        <div class="map-theme-legend" aria-label="重点区域专题色图例">
+          ${regionMapShapes.map((shape) => `
+            <span><i style="--legend-color:${shape.color}"></i>${shape.label}</span>
+          `).join("")}
         </div>
         <div class="region-map-footnote">
           <span>空间示意</span>
