@@ -434,8 +434,9 @@
         ] }, 70)
       ]));
     } else {
-      const maxValue = Math.max(1, ...model.snapshotRows.map((row) => row.value));
-      const projectBars = model.snapshotRows.map((row, index) => pptShape({
+      const availableSnapshotRows = model.snapshotRows.filter((row) => Number.isFinite(row.value));
+      const maxValue = Math.max(1, ...availableSnapshotRows.map((row) => row.value));
+      const projectBars = availableSnapshotRows.map((row, index) => pptShape({
         x: 2.35,
         y: 2 + index * 0.62,
         w: Math.max(0.12, 5.1 * Math.sqrt(row.value / maxValue)),
@@ -444,7 +445,7 @@
         rounded: true,
         lines: [{ text: `${row.value} ${row.unit}`, size: 9, color: "FFF8EB", align: "r" }]
       }, 30 + index)).join("");
-      const trendLabels = model.snapshotRows.map((row, index) => pptShape({
+      const trendLabels = availableSnapshotRows.map((row, index) => pptShape({
         x: 0.82,
         y: 1.94 + index * 0.62,
         w: 1.38,
@@ -465,16 +466,16 @@
     }
 
     const themeShapes = model.themes.map((theme, index) => pptShape({
-      x: 0.8,
-      y: 1.75 + index * 0.82,
-      w: 11.7,
-      h: 0.63,
+      x: 0.8 + (index % 2) * 5.95,
+      y: 1.65 + Math.floor(index / 2) * 0.83,
+      w: 5.72,
+      h: 0.64,
       fill: index % 2 === 0 ? "F1EDE4" : "FAF8F2",
       rounded: true,
-      lines: [{ text: `${String(index + 1).padStart(2, "0")}  ${theme.name}`, size: 13, bold: index === 0, color: "1D2522" },
-        { text: `${theme.value} ${theme.unit}  ·  ${theme.description}`, size: 9, color: "6E7872" }]
+      lines: [{ text: theme.name, size: 11, bold: index === 0, color: "1D2522" },
+        { text: `${theme.value} ${theme.unit}`, size: 8, color: "6E7872" }]
     }, 80 + index)).join("");
-    slides.push(pptSlide("themes", [titleShape("五类保护对象家底", "PROTECTED HERITAGE"), themeShapes]));
+    slides.push(pptSlide("themes", [titleShape("11 类法定保护对象", "PROTECTED HERITAGE"), themeShapes]));
 
     const caseShapes = model.cases.slice(0, 3).map((item, index) => pptShape({
       x: 0.8 + index * 3.98,
@@ -657,7 +658,11 @@
         ${wordParagraph(model.trendDescription, "Normal")}
         ${wordTable([
           ["保护对象", "数量", "单位"],
-          ...model.snapshotRows.map((row) => [row.label, new Intl.NumberFormat("zh-CN").format(row.value), row.unit])
+          ...model.snapshotRows.map((row) => [
+            row.label,
+            row.display || (Number.isFinite(row.value) ? new Intl.NumberFormat("zh-CN").format(row.value) : "—"),
+            row.unit
+          ])
         ])}
       `;
 

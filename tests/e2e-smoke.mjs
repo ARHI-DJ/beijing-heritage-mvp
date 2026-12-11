@@ -43,29 +43,12 @@ await page.waitForTimeout(300);
 
 await check("官方指标数据", async () => {
   assert.equal(await page.title(), "北京名城体检 · 官方公开数据 MVP");
-  const metrics = await page.locator(".metric-value strong").allTextContents();
-  assert.deepEqual(metrics, ["2,045", "8", "1,056", "49"]);
+  assert.equal(await page.locator(".theme-card").count(), 11);
+  assert.equal(await page.locator(".theme-card").filter({ hasText: "世界遗产" }).locator(".theme-value strong").innerText(), "8");
+  assert.equal(await page.locator(".theme-card").filter({ hasText: "历史建筑和革命史迹" }).locator(".theme-value strong").innerText(), "1,056");
+  assert.equal(await page.locator(".theme-card").filter({ hasText: "历史文化街区、特色地区" }).locator(".theme-value strong").innerText(), "49");
+  assert.equal(await page.locator(".summary-section").count(), 0);
   await page.getByText("北京市规划和自然资源委员会", { exact: true }).first().waitFor();
-});
-
-await check("指标卡悬停交互", async () => {
-  const cards = page.locator(".metric-card");
-  const initial = await cards.nth(0).evaluate((element) => getComputedStyle(element).backgroundColor);
-  assert.notEqual(initial, "rgb(169, 34, 37)");
-
-  await cards.nth(0).hover();
-  await page.waitForTimeout(300);
-  const firstHover = await cards.nth(0).evaluate((element) => getComputedStyle(element).backgroundColor);
-  assert.equal(firstHover, "rgb(169, 34, 37)");
-
-  await cards.nth(2).hover();
-  await page.waitForTimeout(300);
-  const [firstAfter, thirdHover] = await Promise.all([
-    cards.nth(0).evaluate((element) => getComputedStyle(element).backgroundColor),
-    cards.nth(2).evaluate((element) => getComputedStyle(element).backgroundColor)
-  ]);
-  assert.notEqual(firstAfter, "rgb(169, 34, 37)");
-  assert.equal(thirdHover, "rgb(169, 34, 37)");
 });
 
 await check("分类卡悬停交互", async () => {
@@ -84,55 +67,115 @@ await check("分类卡悬停交互", async () => {
   assert.equal(fourthHover, "rgb(169, 34, 37)");
 });
 
-await check("快捷时段切换", async () => {
-  await page.locator('button[data-period="1y"]').click();
-  assert.match(await page.locator("#heroRange").innerText(), /2025/);
+await check("双分类视图", async () => {
+  assert.equal(await page.locator(".theme-card").count(), 11);
+  assert.equal(await page.locator("#themesTitle").innerText(), "11 类保护对象");
+  assert.equal(await page.locator(".classification-rail").count(), 0);
+  assert.equal(await page.locator("#detail .classification-tab").count(), 2);
+  assert.equal(await page.locator('[data-classification="type"]').getAttribute("aria-pressed"), "true");
+
+  await page.locator('[data-classification="region"]').click();
+  assert.equal(await page.locator(".region-map-region").count(), 6);
+  assert.equal(await page.locator("#themesTitle").innerText(), "重点区域");
+  assert.equal(await page.locator(".region-map-svg").isVisible(), true);
+  assert.equal(await page.locator(".region-map-district-base").count(), 1);
+  assert.equal(await page.locator('[data-map-mode="cumulative"]').getAttribute("aria-pressed"), "true");
+  assert.equal(await page.locator(".analysis-grid").getAttribute("data-trend-view"), "type");
+
+  await page.locator('.region-map-region[data-region-id="old-city"] .region-map-shape').click();
+  assert.equal(await page.locator(".case-card").count(), 2);
+  assert.match(await page.locator("#caseRegionLabel").innerText(), /老城/);
+  assert.equal(await page.locator('[data-classification="region"]').getAttribute("aria-pressed"), "true");
+
+  await page.locator("#caseRegionLabel").click();
   assert.equal(await page.locator(".case-card").count(), 3);
-  assert.match(await page.locator(".metric-delta").first().innerText(), /2024.*29\.6%/);
-  assert.equal(await page.locator("#trendTitle").innerText(), "保护对象存量结构");
-
-  await page.locator('button[data-period="3y"]').click();
-  assert.match(await page.locator("#heroRange").innerText(), /2023\s*—\s*2025/);
-  assert.equal(await page.locator(".case-card").count(), 5);
-  assert.match(await page.locator(".metric-delta").first().innerText(), /2023.*76\.8%/);
-  assert.equal(await page.locator("#trendTitle").innerText(), "传统地名保护名录变化");
-
-  await page.locator('button[data-period="5y"]').click();
-  assert.match(await page.locator("#heroRange").innerText(), /2021\s*—\s*2025/);
-  assert.equal(await page.locator(".case-card").count(), 6);
-  assert.match(await page.locator(".metric-delta").first().innerText(), /2022.*242\.0%/);
-  assert.match(await page.locator("#rangeCaption").innerText(), /官方快照覆盖 2022—2025/);
+  await page.locator('[data-map-mode="current"]').click();
+  assert.equal(await page.locator('[data-map-mode="current"]').getAttribute("aria-pressed"), "true");
+  await page.locator('[data-classification="type"]').click();
+  assert.equal(await page.locator(".theme-card").count(), 11);
+  assert.equal(await page.locator("#themesTitle").innerText(), "11 类保护对象");
 });
 
-await check("自定义日期与官方快照", async () => {
-  await page.locator("#startDate").fill("2024-01-01");
-  await page.locator("#endDate").fill("2024-12-31");
-  await page.locator("#applyDate").click();
-  assert.equal(await page.locator(".metric-value strong").first().innerText(), "1,578");
-  assert.match(await page.locator("#rangeCaption").innerText(), /2024\.12\.31/);
+await check("十五五目标模块", async () => {
+  await page.locator("#plan").scrollIntoViewIfNeeded();
+  assert.equal(await page.locator(".plan-chart-row").count(), 11);
+  assert.match(await page.getByText("2025 基期", { exact: true }).first().textContent(), /2025/);
+  assert.match(await page.getByText("2030 目标", { exact: true }).first().textContent(), /2030/);
+  assert.match(await page.locator(".plan-source-button").getAttribute("href"), /^https?:\/\//);
+  assert.doesNotMatch(await page.locator("#plan").innerText(), /完成率\s*\d/);
+  assert.equal(await page.locator(".plan-chart-group").count(), 3);
+
+  await page.locator('[data-plan-filter="growth"]').click();
+  assert.equal(await page.locator(".plan-chart-row").count(), 6);
+  await page.locator('[data-plan-filter="ratio"]').click();
+  assert.equal(await page.locator(".plan-chart-row").count(), 2);
+  await page.locator('[data-plan-filter="cumulative"]').click();
+  assert.equal(await page.locator(".plan-chart-row").count(), 3);
+  await page.locator('[data-plan-filter="all"]').click();
+  assert.equal(await page.locator(".plan-chart-row").count(), 11);
 });
 
-await check("非法日期校验", async () => {
-  await page.locator("#startDate").fill("2025-01-01");
-  await page.locator("#endDate").fill("2024-01-01");
-  await page.locator("#applyDate").click();
-  assert.equal(await page.locator("#toast").innerText(), "开始日期不能晚于结束日期");
+await check("四年度切换", async () => {
+  assert.deepEqual(
+    await page.locator(".preset-button").allTextContents(),
+    ["2025", "2024", "2023", "2022"]
+  );
+  const placeNameCard = page.locator(".theme-card").filter({ hasText: "传统胡同、历史街巷和传统地名" });
+  await page.locator('button[data-period="2022"]').click();
+  assert.match(await page.locator("#heroRange").innerText(), /2022/);
+  assert.equal(await placeNameCard.locator(".theme-value strong").innerText(), "598");
+  assert.equal(await page.locator(".theme-card").filter({ hasText: "世界遗产" }).locator(".theme-value strong").innerText(), "—");
+  assert.match(await page.locator("#selectedYearCoverage").innerText(), /部分快照/);
+  assert.equal(await page.locator(".case-card").count(), 2);
+
+  await page.locator('button[data-period="2023"]').click();
+  assert.equal(await placeNameCard.locator(".theme-value strong").innerText(), "1,157");
+  assert.match(await page.locator("#selectedYearCoverage").innerText(), /完整快照/);
+  assert.equal(await page.locator(".case-card").count(), 2);
+
+  await page.locator('button[data-period="2024"]').click();
+  assert.equal(await placeNameCard.locator(".theme-value strong").innerText(), "1,578");
+  assert.equal(await page.locator(".case-card").count(), 3);
+
+  await page.locator('button[data-period="2025"]').click();
+  assert.equal(await placeNameCard.locator(".theme-value strong").innerText(), "2,045");
+  assert.equal(await page.locator(".case-card").count(), 3);
+  assert.match(await page.locator("#trendTitle").innerText(), /名录总量稳中有增/);
+  assert.equal(await page.locator(".change-bar-row").count(), 3);
+  assert.equal(await page.locator(".stable-chip").count(), 7);
+  assert.match(await page.locator(".change-summary").innerText(), /传统地名是主要增量/);
+  assert.match(await page.locator(".change-summary").innerText(), /世界遗产和老字号/);
+  assert.equal(await page.locator(".change-bar-row.primary").count(), 1);
+});
+
+await check("整体看板双视角", async () => {
+  await page.locator('button[data-trend-view="region"]').click();
+  assert.equal(await page.locator(".analysis-grid").getAttribute("data-trend-view"), "region");
+  assert.match(await page.locator("#trendTitle").innerText(), /重点区域/);
+  assert.equal(await page.locator(".region-trend-row").count(), 6);
+  assert.equal(await page.locator('[data-classification="type"]').getAttribute("aria-pressed"), "true");
+
+  await page.locator('button[data-trend-view="type"]').click();
+  assert.equal(await page.locator(".analysis-grid").getAttribute("data-trend-view"), "type");
+  assert.equal(await page.locator(".change-bar-row").count(), 3);
+  assert.equal(await page.locator(".trend-detail-item").count(), 11);
+  await page.locator(".trend-detail summary").click();
+  assert.equal(await page.locator(".trend-detail-item").first().isVisible(), true);
+  assert.equal(await page.locator('[data-classification="type"]').getAttribute("aria-pressed"), "true");
 });
 
 await page.reload({ waitUntil: "domcontentloaded" });
 await page.waitForTimeout(300);
 
 await check("案例视图与筛选", async () => {
-  await page.locator('button[data-period="3y"]').click();
-  await page.locator('button[data-scene="cases"]').click();
-  await page.locator("#noDataPanel").waitFor();
-  assert.equal(await page.locator("#noDataPanel").isVisible(), true);
-  assert.equal(await page.locator(".analysis-grid").isVisible(), false);
+  await page.locator('button[data-period="2024"]').click();
+  assert.equal(await page.locator(".analysis-grid").isVisible(), true);
 
-  await page.locator('button[data-scene="cases"]').click();
-  await page.locator(".filter-chip[data-filter='保护更新']").click();
-  assert.equal(await page.locator(".case-card").count(), 2);
   await page.locator(".filter-chip[data-filter='文化传播']").click();
+  assert.equal(await page.locator(".case-card").count(), 3);
+  await page.locator(".filter-chip[data-filter='全部']").click();
+  await page.locator('button[data-period="2025"]').click();
+  await page.locator(".filter-chip[data-filter='保护更新']").click();
   assert.equal(await page.locator(".case-card").count(), 2);
   await page.locator(".filter-chip[data-filter='全部']").click();
 });
@@ -184,6 +227,18 @@ await check("报告生成与预览", async () => {
   await page.frameLocator("#generatedFrame").locator(".page").first().waitFor();
   const pageCount = await page.frameLocator("#generatedFrame").locator(".page").count();
   assert.equal(pageCount, 7);
+  await page.locator("[data-close-modal='generatedModal']").click();
+  await page.locator("[data-close-modal='exportModal']").click();
+});
+
+await check("2022 部分数据导出", async () => {
+  await page.locator('button[data-period="2022"]').click();
+  await page.locator('button[data-export="report"]').click();
+  await page.locator("#generateButton").click();
+  await page.getByRole("button", { name: /打开报告预览/ }).waitFor();
+  await page.getByRole("button", { name: /打开报告预览/ }).click();
+  await page.frameLocator("#generatedFrame").locator(".page").first().waitFor();
+  assert.equal(await page.frameLocator("#generatedFrame").locator(".page").count(), 7);
   await page.locator("[data-close-modal='generatedModal']").click();
   await page.locator("[data-close-modal='exportModal']").click();
 });

@@ -29,9 +29,10 @@ const officialSources = {
   },
   plan2030: {
     label: "《北京市“十五五”时期历史文化名城保护发展规划》",
-    publisher: "北京市人民政府",
-    published: "2026-11-09",
-    url: "https://www.beijing.gov.cn/ywdt/gzdt/202611/t20261109_4937822.html"
+    publisher: "北京历史文化名城保护委员会",
+    published: "2026-10-30",
+    url: "https://ghzrzyw.beijing.gov.cn/zhengwuxinxi/zcwj/qtwj/202610/t20261030_4925715.html",
+    pdf: "https://ghzrzyw.beijing.gov.cn/zhengwuxinxi/zcwj/qtwj/202610/P020261030635908743292.pdf"
   }
 };
 
@@ -40,45 +41,88 @@ const annualData = [
   {
     year: 2022,
     asOf: "2022-12",
+    dataStatus: "partial",
     traditionalPlaceNames: 598
   },
   {
     year: 2023,
     asOf: "2023-12",
+    dataStatus: "complete",
     worldHeritage: 7,
     nationalProtected: 135,
     municipalProtected: 257,
+    protectedUnits: 392,
     historicBuildings: 1056,
+    revolutionaryRelics: 188,
     historicDistricts: 49,
+    characteristicAreas: 13,
+    burialAreas: 68,
+    historicTowns: 1,
+    historicVillages: 5,
     traditionalVillages: 26,
-    traditionalPlaceNames: 1157
+    waterHeritage: 13,
+    traditionalAlleys: 1119,
+    historicStreets: 58,
+    traditionalPlaceNames: 1157,
+    historicGardens: 25,
+    ancientTrees: 41865,
+    nationalICH: 144,
+    municipalICH: 303,
+    oldBrands: 244
   },
   {
     year: 2024,
     asOf: "2025-02",
+    dataStatus: "complete",
     worldHeritage: 8,
     nationalProtected: 135,
     municipalProtected: 257,
+    protectedUnits: 392,
     historicBuildings: 1056,
+    revolutionaryRelics: 188,
     historicDistricts: 49,
+    characteristicAreas: 13,
+    burialAreas: 68,
+    historicTowns: 1,
+    historicVillages: 5,
     traditionalVillages: 26,
-    traditionalPlaceNames: 1578
+    waterHeritage: 13,
+    traditionalAlleys: 1119,
+    historicStreets: 58,
+    traditionalPlaceNames: 1578,
+    historicGardens: 25,
+    ancientTrees: 41865,
+    nationalICH: 144,
+    municipalICH: 303,
+    oldBrands: 274
   },
   {
     year: 2025,
     asOf: "2025-12",
+    dataStatus: "complete",
     worldHeritage: 8,
     nationalProtected: 135,
     municipalProtected: 257,
+    protectedUnits: 392,
     historicBuildings: 1056,
+    revolutionaryRelics: 188,
     historicDistricts: 49,
+    characteristicAreas: 13,
+    burialAreas: 68,
+    historicTowns: 1,
+    historicVillages: 5,
     traditionalVillages: 26,
-    traditionalPlaceNames: 2045
+    waterHeritage: 13,
+    traditionalAlleys: 1119,
+    historicStreets: 58,
+    traditionalPlaceNames: 2045,
+    historicGardens: 25,
+    ancientTrees: 41865,
+    nationalICH: 144,
+    municipalICH: 303,
+    oldBrands: 274
   }
 ];
-
-const datasetStart = "2022-01-01";
-const datasetEnd = "2025-12-31";
 
 const cases = [
   {
@@ -96,6 +140,7 @@ const cases = [
     imageCaption: "同兴和木器店修缮前实景",
     imageCredit: "图源：北京市东城区人民政府（2022）",
     imageSourceUrl: "https://www.bjdch.gov.cn/ywdt/dcyw/202209/t20220906_2972116.html",
+    regions: ["old-city"],
     sourceUrl: officialSources.annual2022.pdf,
     sourceName: officialSources.annual2022.label,
     facts: [
@@ -120,6 +165,7 @@ const cases = [
     imageCaption: "同兴和木器店修缮前实景",
     imageCredit: "图源：北京市东城区人民政府（2022）",
     imageSourceUrl: "https://www.bjdch.gov.cn/ywdt/dcyw/202209/t20220906_2972116.html",
+    regions: ["old-city"],
     sourceUrl: officialSources.annual2025.pdf,
     sourceName: officialSources.annual2025.label,
     facts: [
@@ -144,6 +190,7 @@ const cases = [
     imageCaption: "卢沟桥宛平城实景",
     imageCredit: "图源：北京日报 / 首都之窗（2026）",
     imageSourceUrl: "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202607/t20260709_4753744.html",
+    regions: ["western-hills"],
     sourceUrl: officialSources.annual2025.pdf,
     sourceName: officialSources.annual2025.label,
     facts: [
@@ -168,6 +215,7 @@ const cases = [
     imageCaption: "前门西兴隆街实景",
     imageCredit: "图源：北京市东城区人民政府（2026）",
     imageSourceUrl: "https://www.bjdch.gov.cn/ywdt/mtgz/202601/t20260115_4433663.html",
+    regions: ["old-city"],
     sourceUrl: officialSources.annual2025.pdf,
     sourceName: officialSources.annual2025.label,
     facts: [
@@ -192,6 +240,7 @@ const cases = [
     imageCaption: "先农坛庆成宫实景",
     imageCredit: "图源：首都之窗（2024）",
     imageSourceUrl: "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202412/t20241222_3970795.html",
+    regions: ["old-city", "central-axis"],
     sourceUrl: officialSources.annual2024.pdf,
     sourceName: officialSources.annual2024.label,
     facts: [
@@ -216,6 +265,7 @@ const cases = [
     imageCaption: "正阳门建筑群实景",
     imageCredit: "图源：首都之窗（2026）",
     imageSourceUrl: "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202607/t20260728_4793549.html",
+    regions: ["old-city", "central-axis"],
     sourceUrl: officialSources.annual2024.pdf,
     sourceName: officialSources.annual2024.label,
     facts: [
@@ -224,23 +274,249 @@ const cases = [
       ["专题展览", "北京中轴线主题"],
       ["开放空间", "文化客厅 / 非遗展示"]
     ]
+  },
+  {
+    id: "zhengyici",
+    year: 2022,
+    date: "2022-03",
+    theme: "文化传播",
+    location: "西城区",
+    title: "正乙祠戏楼：修缮后以“会馆有戏”重张",
+    summary: "拥有“中国戏楼活化石”之称的正乙祠戏楼经过三年修缮后重张，以昆曲驻场演出和“会馆有戏”品牌重新进入公众文化生活。",
+    quote: "古戏楼在保留历史质感的同时，转化为“小而精、小而雅”的演艺新空间。",
+    result: "古戏楼以常态化演出重启",
+    scene: "culture",
+    image: "assets/cases/zhengyici.jpg",
+    imageCaption: "正乙祠戏楼演出现场",
+    imageCredit: "图源：首都之窗 / 北京日报（2023）",
+    imageSourceUrl: "https://www.beijing.gov.cn/renwen/sy/whkb/202304/t20230420_3061090.html",
+    regions: ["old-city"],
+    sourceUrl: "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202203/t20220317_2632504.html",
+    sourceName: "正乙祠戏楼重张启幕",
+    facts: [
+      ["官方发布日期", "2022 年 3 月"],
+      ["修缮周期", "约 3 年"],
+      ["运营方向", "北方昆曲剧院驻场演出"],
+      ["空间定位", "会馆有戏演艺新空间"]
+    ]
+  },
+  {
+    id: "mengzang-school",
+    year: 2023,
+    date: "2023-03",
+    theme: "保护更新",
+    location: "西城区",
+    title: "蒙藏学校旧址保护利用后开放",
+    summary: "国立蒙藏学校旧址完成保护利用，并同步建设中华民族共同体体验馆，使革命史迹、民族教育史与公众体验在同一空间呈现。",
+    quote: "文物保护、历史展示与中华民族共同体教育形成一体化开放场景。",
+    result: "文物建筑与体验馆同步开放",
+    scene: "culture",
+    image: "assets/cases/mengzang.jpg",
+    imageCaption: "蒙藏学校旧址暨中华民族共同体体验馆开放仪式",
+    imageCredit: "图源：北京市民族宗教事务委员会（2023）",
+    imageSourceUrl: "https://mzzjw.beijing.gov.cn/zwgk/mzdt/202303/t20230329_2946782.html",
+    regions: ["old-city"],
+    sourceUrl: "https://mzzjw.beijing.gov.cn/zwgk/mzdt/202303/t20230329_2946782.html",
+    sourceName: "蒙藏学校旧址暨中华民族共同体体验馆举行开放仪式",
+    facts: [
+      ["官方发布日期", "2023 年 3 月"],
+      ["所在区域", "西城区小石虎胡同"],
+      ["保护对象", "国立蒙藏学校旧址"],
+      ["开放内容", "旧址专题展 / 体验馆"]
+    ]
+  },
+  {
+    id: "three-cultural-buildings",
+    year: 2023,
+    date: "2023-12",
+    theme: "文化传播",
+    location: "通州区",
+    title: "城市副中心三大文化建筑正式开放",
+    summary: "北京艺术中心、北京城市图书馆、北京大运河博物馆集中开放，形成城市绿心公共文化建筑群，补充了大运河文化带的当代文化服务功能。",
+    quote: "三大公共文化设施以集群方式开放，形成副中心新的城市文化客厅。",
+    result: "三大文化建筑集中投入运营",
+    scene: "community",
+    image: "assets/cases/three-buildings.jpg",
+    imageCaption: "北京城市图书馆开放首日",
+    imageCredit: "图源：首都之窗 / 北京日报（2023）",
+    imageSourceUrl: "https://www.beijing.gov.cn/gongkai/ldhd/202312/t20231228_3516406.html",
+    regions: ["grand-canal"],
+    sourceUrl: "https://www.beijing.gov.cn/gongkai/ldhd/202312/t20231228_3516406.html",
+    sourceName: "北京城市副中心三大文化建筑开放仪式举行",
+    facts: [
+      ["官方发布日期", "2023 年 12 月"],
+      ["所在区域", "通州区城市绿心"],
+      ["开放设施", "艺术中心 / 图书馆 / 大运河博物馆"],
+      ["开放方式", "三大建筑集中对公众开放"]
+    ]
+  },
+  {
+    id: "shencang",
+    year: 2024,
+    date: "2024-04",
+    theme: "文化传播",
+    location: "西城区",
+    title: "先农坛神仓建筑群：200 多年来首次开放",
+    summary: "神仓建筑群完成腾退、修缮、彩画保护和环境整治后首次开放，并推出神仓历史文化展，进一步完善先农坛与中轴线的遗产展示体系。",
+    quote: "修缮从建筑本体延伸到彩画、环境和展陈，形成完整的遗产阐释链。",
+    result: "神仓建筑群首次面向公众开放",
+    scene: "axis",
+    image: "assets/cases/shencang.jpg",
+    imageCaption: "先农坛神仓建筑群开放现场",
+    imageCredit: "图源：首都之窗（2024）",
+    imageSourceUrl: "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202404/t20240419_3623420.html",
+    regions: ["old-city", "central-axis"],
+    sourceUrl: "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202404/t20240419_3623420.html",
+    sourceName: "先农坛神仓建筑群首次开放",
+    facts: [
+      ["官方发布日期", "2024 年 4 月"],
+      ["建筑历史", "始建于明嘉靖十年"],
+      ["修缮内容", "腾退 / 本体 / 彩画 / 环境"],
+      ["开放内容", "神仓建筑群与历史文化展"]
+    ]
   }
 ];
 
 const themes = [
-  { name: "世界文化遗产", key: "worldHeritage", unit: "项", short: "世界遗产 · 8 项", description: "北京世界文化遗产数量，包含 2024 年列入名录的北京中轴线。" },
-  { name: "文物保护单位", key: "nationalProtected", unit: "处", short: "全国重点 · 135 处", description: "全国重点文物保护单位 135 处，另有北京市文物保护单位 257 处。" },
-  { name: "历史建筑", key: "historicBuildings", unit: "处/栋", short: "已公布 · 1056 处/栋", description: "历史建筑保护名录持续完善，形成覆盖不同建筑类型的保护体系。" },
-  { name: "历史文化街区", key: "historicDistricts", unit: "片", short: "保护名录 · 49 片", description: "以街区为单元推进整体保护与更新，强调风貌、生活和文化功能协同。" },
-  { name: "中国传统村落", key: "traditionalVillages", unit: "处", short: "国家级 · 26 处", description: "传统村落保护与乡村振兴、文化传承和生态保护协同推进。" }
+  { name: "世界遗产", key: "worldHeritage", unit: "项", short: "遗产 · 中轴线", description: "北京世界文化遗产数量，包含 2024 年列入名录的北京中轴线。" },
+  { name: "文物", key: "protectedUnits", unit: "处", short: "文物 · 保护单位", description: "包括全国重点文物保护单位和北京市文物保护单位。" },
+  { name: "历史建筑和革命史迹", key: "historicBuildings", unit: "处/栋", short: "建筑 · 革命史迹", description: "包括优秀近现代建筑、工业遗产、挂牌保护院落、名人旧居和革命史迹。" },
+  { name: "历史文化街区、特色地区和地下文物埋藏区", key: "historicDistricts", unit: "片", short: "街区 · 特色地区", description: "当前显示历史文化街区数量；其他类型根据官方名录逐步细化。" },
+  { name: "历史文化名镇、名村和传统村落", key: "traditionalVillages", unit: "处", short: "名镇名村 · 村落", description: "当前显示中国传统村落数量；名镇、名村可通过后续指标继续展开。" },
+  { name: "历史河湖水系和水文化遗产", key: "waterHeritage", unit: "处", short: "水系 · 水文化", description: "当前显示水利遗产数量；历史河湖水系采用规划管控与项目资料表达。" },
+  { name: "山水格局和城址遗存", key: null, unit: "", short: "格局 · 城址", description: "属于整体格局和遗址空间的定性保护对象，后续需接入空间数据与专题项目。" },
+  { name: "传统胡同、历史街巷和传统地名", key: "traditionalPlaceNames", unit: "个", short: "胡同 · 地名", description: "当前显示传统地名数量；传统胡同和历史街巷可按官方名录继续展开。" },
+  { name: "风景名胜、历史名园和古树名木", key: "historicGardens", unit: "处", short: "名园 · 古树", description: "当前显示历史名园数量；古树名木采用专项名录补充。" },
+  { name: "非物质文化遗产", key: "municipalICH", unit: "项", short: "非遗 · 传承", description: "当前显示北京市级非遗代表性项目数量；国家级项目通过专项名录补充。" },
+  { name: "法律、法规规定的其他保护对象", key: "oldBrands", unit: "家", short: "其他 · 老字号", description: "当前以北京老字号作为可量化示例；其他法定对象继续按官方名录扩充。" }
+];
+
+const regions = [
+  {
+    id: "old-city",
+    name: "老城",
+    short: "整体保护",
+    description: "明清北京城护城河及遗址以内区域，重点观察中轴线、城廓、胡同院落与历史水系。"
+  },
+  {
+    id: "three-hills",
+    name: "三山五园地区",
+    short: "文化传承发展典范区",
+    description: "以清代皇家园林为代表，统筹历史文化遗产、山水格局和生态文化空间。"
+  },
+  {
+    id: "grand-canal",
+    name: "大运河文化带",
+    short: "北京段",
+    description: "关注大运河沿线遗产保护、滨水空间、通航游线和文旅融合项目。"
+  },
+  {
+    id: "great-wall",
+    name: "长城文化带",
+    short: "北京段",
+    description: "关注长城点段保护修缮、价值展示、监测预警和跨区域协同。"
+  },
+  {
+    id: "western-hills",
+    name: "西山永定河文化带",
+    short: "北京段",
+    description: "统筹西山、永定河沿线的遗址、古道、传统村落和红色文化资源。"
+  },
+  {
+    id: "central-axis",
+    name: "北京中轴线",
+    short: "跨区域专题",
+    description: "横跨老城多个片区的世界遗产专题，重点展示遗产点开放、环境整治和文化传播。"
+  }
+];
+
+const regionMapShapes = [
+  {
+    id: "great-wall",
+    label: "长城文化带",
+    labelX: 412,
+    labelY: 121,
+    countX: 412,
+    countY: 138,
+    path: "M 174 207 C 235 137 328 96 443 88 C 520 92 604 128 650 179 L 621 203 C 560 159 482 140 421 145 C 326 151 247 176 204 224 Z"
+  },
+  {
+    id: "three-hills",
+    label: "三山五园",
+    labelX: 267,
+    labelY: 299,
+    countX: 267,
+    countY: 316,
+    path: "M 226 290 C 251 272 284 273 305 292 L 321 318 L 290 337 L 251 327 L 224 310 Z"
+  },
+  {
+    id: "western-hills",
+    label: "西山永定河",
+    labelX: 148,
+    labelY: 350,
+    countX: 148,
+    countY: 367,
+    path: "M 75 283 C 117 265 160 275 191 306 L 229 350 L 206 404 L 164 426 L 121 398 L 83 350 Z"
+  },
+  {
+    id: "grand-canal",
+    label: "大运河文化带",
+    labelX: 465,
+    labelY: 362,
+    countX: 465,
+    countY: 379,
+    path: "M 395 322 C 432 325 460 345 482 376 L 511 429 L 475 444 L 445 394 C 428 359 403 342 371 331 Z"
+  },
+  {
+    id: "old-city",
+    label: "老城",
+    labelX: 333,
+    labelY: 343,
+    countX: 333,
+    countY: 359,
+    path: "M 318 329 L 349 327 L 360 341 L 354 363 L 327 365 L 314 347 Z"
+  },
+  {
+    id: "central-axis",
+    label: "北京中轴线",
+    labelX: 382,
+    labelY: 314,
+    countX: 382,
+    countY: 330,
+    path: null
+  }
+];
+
+const planTargets = [
+  { id: "protected-units", category: "文物", name: "市级以上文物保护单位数量", baseline: "392", unit: "项", target: "增加", kind: "growth" },
+  { id: "opening-ratio", category: "文物", name: "核心区市级以上文物保护单位开放比例", baseline: "65", unit: "%", target: "增加", kind: "ratio" },
+  { id: "historic-districts", category: "历史文化街区", name: "历史文化街区数量", baseline: "49", unit: "片", target: "增加", kind: "growth" },
+  { id: "district-repair", category: "历史文化街区", name: "五年历史文化街区修缮数量", baseline: "—", unit: "片", target: "≥5", kind: "cumulative" },
+  { id: "historic-buildings", category: "历史建筑", name: "历史建筑数量", baseline: "1,056", unit: "栋/座", target: "增加", kind: "growth" },
+  { id: "building-repair", category: "历史建筑", name: "五年历史建筑修缮数量", baseline: "—", unit: "栋/座", target: "100", kind: "cumulative" },
+  { id: "village-improvement", category: "传统村落", name: "五年中国传统村落保护提升数量", baseline: "—", unit: "个", target: "≥3", kind: "cumulative" },
+  { id: "village-museum", category: "传统村落", name: "中国传统村落数字博物馆建馆率", baseline: "81", unit: "%", target: "100", kind: "ratio" },
+  { id: "ancient-trees", category: "古树名木", name: "古树名木数量", baseline: "41,865", unit: "棵", target: "增加", kind: "growth" },
+  { id: "old-brands", category: "老字号", name: "北京老字号数量", baseline: "274", unit: "家", target: "增加", kind: "growth" },
+  { id: "place-names", category: "传统地名", name: "传统地名数量", baseline: "2,045", unit: "个", target: "增加", kind: "growth" }
 ];
 
 const state = {
-  period: "1y",
+  period: "2025",
   start: "2025-01-01",
   end: "2025-12-31",
-  scene: "data",
-  caseFilter: "全部"
+  caseFilter: "全部",
+  planFilter: "all",
+  classification: "type",
+  trendView: "type",
+  regionFilter: null,
+  regionMapMode: "cumulative"
+};
+
+const summaryContent = {
+  title: "",
+  copy: "",
+  insight: ""
 };
 
 const exportState = {
@@ -251,33 +527,32 @@ const exportState = {
 
 const dom = {
   presetButtons: [...document.querySelectorAll(".preset-button")],
-  sceneButtons: [...document.querySelectorAll(".scene-button")],
-  startInput: document.getElementById("startDate"),
-  endInput: document.getElementById("endDate"),
-  applyButton: document.getElementById("applyDate"),
+  classificationButtons: [...document.querySelectorAll(".classification-tab")],
+  trendViewButtons: [...document.querySelectorAll(".trend-view-button")],
+  selectedYearLabel: document.getElementById("selectedYearLabel"),
+  selectedYearCoverage: document.getElementById("selectedYearCoverage"),
+  sourceYearPageLink: document.getElementById("sourceYearPageLink"),
+  sourceYearPdfLink: document.getElementById("sourceYearPdfLink"),
   heroRange: document.getElementById("heroRange"),
   heroSummary: document.getElementById("heroSummary"),
   rangeCaption: document.getElementById("rangeCaption"),
   availableStatus: document.getElementById("availableStatus"),
-  metricGrid: document.getElementById("metricGrid"),
   trendChart: document.getElementById("trendChart"),
   trendTitle: document.getElementById("trendTitle"),
   trendCaption: document.getElementById("trendCaption"),
   chartFootnoteText: document.getElementById("chartFootnoteText"),
   chartSourceLink: document.getElementById("chartSourceLink"),
   analysisGrid: document.querySelector(".analysis-grid"),
-  noDataPanel: document.getElementById("noDataPanel"),
-  miniCaseMosaic: document.getElementById("miniCaseMosaic"),
-  growthNumber: document.getElementById("growthNumber"),
-  insightCopy: document.getElementById("insightCopy"),
-  districtBars: document.getElementById("districtBars"),
-  summaryTitle: document.getElementById("summaryTitle"),
-  summaryCopy: document.getElementById("summaryCopy"),
-  summaryInsight: document.getElementById("summaryInsight"),
+  themesTitle: document.getElementById("themesTitle"),
+  classificationNote: document.getElementById("classificationNote"),
+  classificationSourceLink: document.getElementById("classificationSourceLink"),
   themeGrid: document.getElementById("themeGrid"),
+  planGrid: document.getElementById("planGrid"),
+  planCount: document.getElementById("planCount"),
   caseGrid: document.getElementById("caseGrid"),
   caseCount: document.getElementById("caseCount"),
   caseFilters: document.getElementById("caseFilters"),
+  caseRegionLabel: document.getElementById("caseRegionLabel"),
   reportRange: document.getElementById("reportRange"),
   exportRange: document.getElementById("exportRange"),
   caseModal: document.getElementById("caseModal"),
@@ -300,6 +575,7 @@ const dom = {
 };
 
 const formatInteger = (value) => new Intl.NumberFormat("zh-CN").format(Math.round(value));
+const formatMetricValue = (value) => Number.isFinite(value) ? formatInteger(value) : "—";
 const formatDecimal = (value) => Number(value).toFixed(1);
 const dateDisplay = (iso, compact = false) => {
   const [year, month, day] = iso.split("-");
@@ -325,7 +601,7 @@ function getSelectedRecords() {
 }
 
 function getLatestSnapshot(records) {
-  return [...records].reverse().find((item) => Number.isFinite(item.historicBuildings)) || null;
+  return records.at(-1) || null;
 }
 
 function getPeriodCases() {
@@ -344,289 +620,224 @@ function getRangeLabel(records) {
   return `${records[0].year} — ${records[records.length - 1].year}`;
 }
 
-function calculateDelta(records, key) {
-  const current = getLatestSnapshot(records);
-  if (!current || !Number.isFinite(current[key])) {
-    return { label: "当前快照未提供该指标", value: 0 };
-  }
-  const currentIndex = annualData.findIndex((item) => item.year === current.year);
-  const selectedBaseline = records
-    .filter((item) => item.year < current.year && Number.isFinite(item[key]))
-    .at(0);
-  const previous = selectedBaseline || annualData
-    .slice(0, Math.max(0, currentIndex))
-    .reverse()
-    .find((item) => Number.isFinite(item[key]));
-  if (!previous || previous[key] === current[key]) {
-    return { label: previous ? `较 ${previous.year} 年度无变化` : "首个官方快照", value: 0 };
-  }
-  const value = ((current[key] - previous[key]) / previous[key]) * 100;
-  const baselineNote = records.length > 1 && records[0].year < previous.year
-    ? "（首个完整快照）"
-    : "";
-  return {
-    label: `较 ${previous.year} 年度${baselineNote} ${value >= 0 ? "+" : ""}${value.toFixed(1)}%`,
-    value
-  };
-}
+const trendYears = [2022, 2023, 2024, 2025];
 
-function sparkline(values, featured = false) {
-  if (!values || values.length < 2) {
-    return "";
-  }
-  const width = 240;
-  const height = 52;
-  const pad = 4;
-  const min = Math.min(...values);
-  const max = Math.max(...values);
-  const spread = max - min || 1;
-  const points = values.map((value, index) => {
-    const x = pad + (index / (values.length - 1)) * (width - pad * 2);
-    const y = height - pad - ((value - min) / spread) * (height - pad * 2);
-    return [x, y];
+function getTypeTrendStats() {
+  const baselineRecord = annualData.find((item) => item.year === 2023);
+  const latestRecord = annualData.find((item) => item.year === 2025);
+
+  return themes.map((theme, index) => {
+    if (!theme.key) {
+      return {
+        theme,
+        index,
+        kind: "qualitative",
+        values: []
+      };
+    }
+
+    const values = trendYears
+      .map((year) => ({ year, value: annualData.find((item) => item.year === year)?.[theme.key] }))
+      .filter((item) => Number.isFinite(item.value));
+    const baseline = baselineRecord?.[theme.key];
+    const latest = latestRecord?.[theme.key];
+    const delta = Number.isFinite(baseline) && Number.isFinite(latest) ? latest - baseline : null;
+
+    return {
+      theme,
+      index,
+      baseline,
+      latest,
+      delta,
+      values,
+      kind: delta === 0 ? "stable" : delta > 0 ? "growth" : delta < 0 ? "decline" : "unavailable"
+    };
   });
-  const line = points.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
-  const area = `M ${points[0][0]} ${height - pad} L ${points.map(([x, y]) => `${x} ${y}`).join(" L ")} L ${points.at(-1)[0]} ${height - pad} Z`;
-
-  return `
-    <svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${featured ? "重点" : "指标"}变化趋势">
-      <path class="spark-area" d="${area}"></path>
-      <polyline class="spark-line" points="${line}"></polyline>
-    </svg>
-  `;
 }
 
-function metricCard(metric, index, records) {
-  const current = getLatestSnapshot(records);
-  if (!current) return "";
-  const delta = calculateDelta(records, metric.key);
-  const isNeutralDelta = delta.label.includes("无变化") || delta.label.includes("首个");
-  const source = current.year === 2023
-    ? officialSources.annual2023
-    : current.year === 2024
-      ? officialSources.annual2024
-      : officialSources.annual2025;
-  const currentIndex = annualData.findIndex((item) => item.year === current.year);
-  const values = (records.length > 1
-    ? records
-    : annualData.slice(Math.max(0, currentIndex - 1), currentIndex + 1))
-    .map((item) => item[metric.key])
-    .filter(Number.isFinite);
-
-  return `
-    <article class="metric-card">
-      <div class="metric-head">
-        <span class="metric-label">${metric.label}</span>
-      </div>
-      <div class="metric-value">
-        <strong>${formatInteger(current[metric.key])}</strong>
-        <span>${metric.unit}</span>
-      </div>
-      <div class="metric-delta">
-        <span class="delta-arrow" aria-hidden="true">${isNeutralDelta ? "·" : delta.value >= 0 ? "↗" : "↘"}</span>
-        ${delta.label}
-      </div>
-      <a class="metric-source" href="${source.pdf}" target="_blank" rel="noopener noreferrer">
-        来源：${current.year} 年度保护对象名录 ↗
-      </a>
-      <div class="metric-spark">${sparkline(values, index === 0)}</div>
-    </article>
-  `;
-}
-
-function renderCaseModeMetrics(periodCases) {
-  const coveredThemes = new Set(periodCases.map((item) => item.theme)).size;
-  const coveredYears = new Set(periodCases.map((item) => item.year)).size;
-  const metrics = [
-    { label: "官方发布案例", value: periodCases.length, unit: "个" },
-    { label: "覆盖工作主题", value: coveredThemes, unit: "类" },
-    { label: "覆盖发布年度", value: coveredYears, unit: "年" },
-    { label: "官方资料来源", value: 2, unit: "份" }
-  ];
-
-  dom.metricGrid.innerHTML = metrics.map((metric, index) => `
-    <article class="metric-card">
-      <div class="metric-head">
-        <span class="metric-label">${metric.label}</span>
-      </div>
-      <div class="metric-value">
-        <strong>${metric.value}</strong>
-        <span>${metric.unit}</span>
-      </div>
-      <div class="metric-delta">
-        <span class="delta-arrow" aria-hidden="true">文</span>
-        以案例与来源资料补充阶段成效
-      </div>
-    </article>
-  `).join("");
-}
-
-function renderMetrics(totals, records, periodCases) {
-  if (state.scene === "cases") {
-    renderCaseModeMetrics(periodCases);
-    return;
-  }
-
-  const metrics = [
-    { label: "传统地名", key: "traditionalPlaceNames", unit: "个" },
-    { label: "世界文化遗产", key: "worldHeritage", unit: "项" },
-    { label: "历史建筑", key: "historicBuildings", unit: "处/栋" },
-    { label: "历史文化街区", key: "historicDistricts", unit: "片" }
-  ];
-
-  dom.metricGrid.innerHTML = metrics
-    .map((metric, index) => metricCard(metric, index, records))
-    .join("");
-}
-
-function renderTrendChart(records) {
-  const current = getLatestSnapshot(records);
-  if (!current) {
-    dom.trendChart.innerHTML = `<div class="case-empty">当前时段暂无官方指标快照</div>`;
-    dom.trendTitle.textContent = "暂无可用数据";
-    dom.trendCaption.textContent = "官方公开资料";
-    dom.chartFootnoteText.textContent = "请调整时段或切换到案例模式。";
-    return;
-  }
-
-  const trendRecords = records.filter((item) => Number.isFinite(item.traditionalPlaceNames));
-  if (trendRecords.length >= 2) {
-    const chartWidth = 820;
-    const chartHeight = 300;
-    const padding = { top: 34, right: 42, bottom: 44, left: 54 };
-    const innerWidth = chartWidth - padding.left - padding.right;
-    const innerHeight = chartHeight - padding.top - padding.bottom;
-    const values = trendRecords.map((item) => item.traditionalPlaceNames);
-    const maxValue = Math.max(...values) * 1.12;
-    const xForIndex = (index) => padding.left + (index / (values.length - 1)) * innerWidth;
-    const yForValue = (value) => padding.top + innerHeight - (value / maxValue) * innerHeight;
-    const points = values.map((value, index) => [xForIndex(index), yForValue(value)]);
-    const line = points.map(([x, y], index) => `${index === 0 ? "M" : "L"} ${x.toFixed(1)} ${y.toFixed(1)}`).join(" ");
-    const area = `${line} L ${points.at(-1)[0].toFixed(1)} ${padding.top + innerHeight} L ${points[0][0].toFixed(1)} ${padding.top + innerHeight} Z`;
-    const grid = [0, 0.5, 1].map((ratio) => {
-      const y = padding.top + innerHeight * ratio;
-      const value = Math.round(maxValue * (1 - ratio));
-      return `<line class="chart-grid-line" x1="${padding.left}" y1="${y}" x2="${chartWidth - padding.right}" y2="${y}"></line>
-        <text class="chart-axis-label" x="${padding.left - 12}" y="${y + 3}" text-anchor="end">${formatInteger(value)}</text>`;
-    }).join("");
-    const labels = trendRecords.map((item, index) => `
-      <text class="chart-axis-label" x="${xForIndex(index)}" y="${chartHeight - 14}" text-anchor="middle">${item.year}</text>
-      <text class="chart-value-label" x="${xForIndex(index)}" y="${points[index][1] - 12}" text-anchor="middle">${formatInteger(values[index])}</text>
-    `).join("");
-    const dots = points.map(([x, y], index) => `
-      <circle class="chart-point" cx="${x}" cy="${y}" r="4.5">
-        <title>${trendRecords[index].year} 年：传统地名 ${formatInteger(values[index])} 个</title>
-      </circle>
-    `).join("");
-
-    dom.trendChart.innerHTML = `
-      <svg viewBox="0 0 ${chartWidth} ${chartHeight}" role="img" aria-labelledby="trendSvgTitle trendSvgDesc">
-        <title id="trendSvgTitle">传统地名保护名录数量变化</title>
-        <desc id="trendSvgDesc">展示 ${trendRecords[0].year} 至 ${trendRecords.at(-1).year} 年官方公布的传统地名保护名录数量。</desc>
-        ${grid}
-        ${labels}
-        <path class="chart-area-main" d="${area}"></path>
-        <path class="chart-line-main" d="${line}"></path>
-        ${dots}
-      </svg>
-    `;
-    dom.trendTitle.textContent = "传统地名保护名录变化";
-    dom.trendCaption.textContent = `${trendRecords[0].year}—${trendRecords.at(-1).year} · 单位：个`;
-    dom.chartFootnoteText.textContent = records[0]?.year === 2022
-      ? "2022 年仅公布传统地名相关快照；历史建筑等其他对象自 2023 年度起采用完整名录比较。"
-      : "展示所选时段内官方公布的传统地名保护名录数量，统计口径保持一致。";
-    dom.chartSourceLink.href = officialSources.annual2025.pdf;
-    dom.chartSourceLink.textContent = "来源：北京市规划和自然资源委员会 ↗";
-    return;
-  }
-
-  const chartWidth = 820;
-  const rowHeight = 44;
-  const chartHeight = 300;
-  const rows = [
-    { label: "传统地名", value: current.traditionalPlaceNames, color: "A92225" },
-    { label: "历史建筑", value: current.historicBuildings, color: "244F45" },
-    { label: "文保单位合计", value: current.nationalProtected + current.municipalProtected, color: "B58A4B" },
-    { label: "历史文化街区", value: current.historicDistricts, color: "A92225" },
-    { label: "中国传统村落", value: current.traditionalVillages, color: "244F45" },
-    { label: "世界文化遗产", value: current.worldHeritage, color: "B58A4B" }
-  ];
-  const maxValue = Math.max(...rows.map((row) => row.value));
-  const barX = 150;
-  const barWidth = 560;
-  const shapes = rows.map((row, index) => {
-    const y = 24 + index * rowHeight;
-    const width = Math.max(10, Math.sqrt(row.value / maxValue) * barWidth);
+function renderTypeTrend(current) {
+  const stats = getTypeTrendStats();
+  const changed = stats.filter((item) => item.kind === "growth" || item.kind === "decline");
+  const stable = stats.filter((item) => item.kind === "stable");
+  const qualitative = stats.filter((item) => item.kind === "qualitative" || item.kind === "unavailable");
+  const changedWithRate = changed.map((item) => ({
+    ...item,
+    rate: item.baseline ? (item.delta / item.baseline) * 100 : 0
+  }));
+  const maxRate = Math.max(1, ...changedWithRate.map((item) => Math.abs(item.rate)));
+  const rateScale = Math.max(20, Math.ceil(maxRate / 20) * 20);
+  const orderedChanges = [...changedWithRate].sort((a, b) => b.rate - a.rate);
+  const mainChange = orderedChanges[0];
+  const changeBars = orderedChanges.map((item, index) => {
+    const deltaText = `${item.delta > 0 ? "+" : ""}${formatInteger(item.delta)}${item.theme.unit}`;
+    const rateText = `${item.rate > 0 ? "+" : ""}${item.rate.toFixed(1)}%`;
     return `
-      <text class="chart-axis-label" x="125" y="${y + 16}" text-anchor="end" style="font-size:11px">${row.label}</text>
-      <rect x="${barX}" y="${y + 3}" width="${barWidth}" height="16" rx="8" fill="rgba(29,37,34,.05)"></rect>
-      <rect x="${barX}" y="${y + 3}" width="${width}" height="16" rx="8" fill="#${row.color}" opacity="${index === 0 ? 1 : 0.82}">
-        <title>${row.label}：${formatInteger(row.value)}</title>
-      </rect>
-      <text class="chart-value-label" x="${barX + width + 10}" y="${y + 16}">${formatInteger(row.value)}</text>
+      <article class="change-bar-row ${index === 0 ? "primary" : ""}">
+        <div class="change-bar-label">
+          <span>${item.theme.short}</span>
+          <h4>${item.theme.name}</h4>
+          <small>2023 ${formatInteger(item.baseline)}${item.theme.unit} → 2025 ${formatInteger(item.latest)}${item.theme.unit}</small>
+        </div>
+        <div class="change-bar-track" aria-label="${escapeHtml(item.theme.name)}相对变化 ${rateText}">
+          <span style="width:${Math.max(2, Math.abs(item.rate) / rateScale * 100)}%"></span>
+        </div>
+        <div class="change-bar-value">
+          <strong>${rateText}</strong>
+          <small>${deltaText}</small>
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  const stableChips = stable.map((item) => `
+    <div class="stable-chip">
+      <span>${item.theme.short}</span>
+      <strong>${formatInteger(item.latest)}${item.theme.unit}</strong>
+      <small>持平</small>
+    </div>
+  `).join("");
+
+  const qualitativeItems = qualitative.map((item) => item.theme.name).join("、");
+  const detailItems = stats.map((item) => {
+    const status = item.kind === "growth"
+      ? `增加 ${formatInteger(item.delta)}${item.theme.unit}`
+      : item.kind === "decline"
+        ? `减少 ${formatInteger(Math.abs(item.delta))}${item.theme.unit}`
+        : item.kind === "stable"
+          ? "保持不变"
+          : "定性保护";
+    const value = item.kind === "qualitative" || item.kind === "unavailable" || !Number.isFinite(item.latest)
+      ? "—"
+      : `${formatInteger(item.latest)}${item.theme.unit}`;
+    return `
+      <div class="trend-detail-item ${item.kind}">
+        <span>${String(item.index + 1).padStart(2, "0")} · ${item.theme.name}</span>
+        <strong>${value}</strong>
+        <em>${status}</em>
+      </div>
     `;
   }).join("");
 
   dom.trendChart.innerHTML = `
-    <svg viewBox="0 0 ${chartWidth} ${chartHeight}" role="img" aria-labelledby="trendSvgTitle trendSvgDesc">
-      <title id="trendSvgTitle">北京历史文化名城保护对象家底</title>
-      <desc id="trendSvgDesc">以截至${current.asOf}的官方保护对象名录展示传统地名、历史建筑、文物保护单位、历史文化街区、传统村落和世界文化遗产的数量。条形使用平方根比例以兼顾不同数量级。</desc>
-      ${shapes}
+    <div class="change-overview">
+      <div class="change-summary">
+        <div>
+          <strong>${mainChange.theme.name}是主要增量</strong>
+          <p>${changed.length} 项代表指标上升，${stable.length} 项保持稳定；世界遗产和老字号也有小幅增加。</p>
+        </div>
+      </div>
+      <div class="change-bar-chart" role="img" aria-label="2023 至 2025 年保护对象相对变化">
+        <div class="change-bar-head" aria-hidden="true">
+          <span>指标与名录数量</span>
+          <span>相对增幅（0—${rateScale}%）</span>
+          <span>增幅与净变化</span>
+        </div>
+        ${changeBars}
+      </div>
+      <div class="stable-summary">
+        <div class="stable-summary-title">
+          <span>保持稳定</span>
+          <strong>${stable.length} 项</strong>
+          <p>这些代表指标的 2023 与 2025 官方快照数量相同。</p>
+        </div>
+        <div class="stable-chip-list">${stableChips}</div>
+      </div>
+      <div class="qualitative-summary">
+        <span>定性保护</span>
+        <p>${qualitativeItems}，不折算为单一数量，后续可通过空间落图与专题资料表达。</p>
+      </div>
+      <details class="trend-detail">
+        <summary>
+          <span>展开查看 11 类完整明细</span>
+          <small>最新值与变化状态</small>
+        </summary>
+        <div class="trend-detail-list">${detailItems}</div>
+      </details>
+    </div>
+  `;
+  dom.trendTitle.textContent = "名录总量稳中有增";
+  dom.trendCaption.textContent = "2023 → 2025 · 相对变化";
+  dom.chartFootnoteText.textContent = "横条按各指标相对 2023 年的增幅绘制，右侧同时标注绝对净变化；不同类别单位不同，不进行总量相加。2022 年仅发布传统地名部分快照。";
+  dom.chartSourceLink.href = officialSources.annual2025.pdf;
+  dom.chartSourceLink.textContent = "来源：2022—2025 年度官方发布 ↗";
+}
+
+function renderRegionTrend() {
+  const chartWidth = 820;
+  const chartHeight = 344;
+  const padding = { top: 32, right: 34, bottom: 38, left: 150 };
+  const innerWidth = chartWidth - padding.left - padding.right;
+  const rowHeight = 43;
+  const xForYear = (year) => padding.left + (trendYears.indexOf(year) / (trendYears.length - 1)) * innerWidth;
+  const globalMax = Math.max(1, ...regions.flatMap((region) => trendYears.map((year) => (
+    cases.filter((item) => item.year === year && item.regions?.includes(region.id)).length
+  ))));
+  const verticalGrid = trendYears.map((year) => `
+    <line class="chart-grid-line" x1="${xForYear(year)}" y1="${padding.top - 10}" x2="${xForYear(year)}" y2="${chartHeight - padding.bottom}"></line>
+    <text class="chart-axis-label" x="${xForYear(year)}" y="${chartHeight - 13}" text-anchor="middle">${year}</text>
+  `).join("");
+  const rows = regions.map((region, index) => {
+    const centerY = padding.top + index * rowHeight;
+    const values = trendYears.map((year) => cases.filter((item) => item.year === year && item.regions?.includes(region.id)).length);
+    const pointY = (value) => centerY + 18 - (value / globalMax) * 25;
+    const points = trendYears.map((year, yearIndex) => [xForYear(year), pointY(values[yearIndex])]);
+    const path = points.map(([x, y], pointIndex) => `${pointIndex === 0 ? "M" : "L"} ${x.toFixed(1)} ${y.toFixed(1)}`).join(" ");
+    const selected = state.regionFilter === region.id;
+    const dots = points.map(([x, y], yearIndex) => `
+      <circle class="region-trend-point ${selected ? "selected" : ""}" cx="${x}" cy="${y}" r="${yearIndex === trendYears.length - 1 ? 4 : 3}">
+        <title>${region.name} ${trendYears[yearIndex]} 年：${values[yearIndex]} 个已收录官方案例</title>
+      </circle>
+    `).join("");
+    const lastValue = values.at(-1);
+    return `
+      <g class="region-trend-row ${selected ? "selected" : ""}">
+        <text class="region-trend-label" x="0" y="${centerY + 5}">${region.name}</text>
+        <text class="region-trend-count" x="${chartWidth - padding.right + 8}" y="${centerY + 5}">${lastValue}</text>
+        <path class="region-trend-line" d="${path}"></path>
+        ${dots}
+      </g>
+    `;
+  }).join("");
+
+  dom.trendChart.innerHTML = `
+    <svg class="region-trend-svg" viewBox="0 0 ${chartWidth} ${chartHeight}" role="img" aria-label="重点区域官方案例证据趋势">
+      <title>重点区域官方案例证据趋势</title>
+      <desc>统计 2022 至 2025 年本项目已收录的官方案例，同一案例可关联多个区域。</desc>
+      <text class="chart-axis-label" x="0" y="12">重点区域</text>
+      <text class="chart-axis-label" x="${chartWidth - padding.right + 4}" y="12">2025</text>
+      ${verticalGrid}
+      ${rows}
     </svg>
   `;
-
-  dom.trendTitle.textContent = "保护对象存量结构";
-  dom.trendCaption.textContent = `官方名录 · 截至 ${current.asOf}`;
-  dom.chartFootnoteText.textContent = "各类保护对象的认定单位和统计范围不同，条形采用平方根比例，仅用于同屏观察数量级，不能相加。";
-  const source = current.year === 2024 ? officialSources.annual2024 : officialSources.annual2025;
-  dom.chartSourceLink.href = source.pdf;
-  dom.chartSourceLink.textContent = `来源：${current.year} 年度保护对象名录 ↗`;
+  dom.trendTitle.textContent = "重点区域：官方案例证据趋势";
+  dom.trendCaption.textContent = state.regionFilter
+    ? `当前聚焦：${regions.find((item) => item.id === state.regionFilter)?.name}`
+    : "2022—2025 · 已收录官方案例";
+  dom.chartFootnoteText.textContent = "此图统计本项目已收录的官方案例，用于观察区域证据变化，不代表全市项目总量；同一案例可关联多个区域。";
+  dom.chartSourceLink.href = officialSources.annual2025.url;
+  dom.chartSourceLink.textContent = "来源：历年官方名城保护发布 ↗";
 }
 
-function renderDistricts(records) {
-  const has2022 = records.some((item) => item.year === 2022);
-  const sources = [
-    { index: "01", label: "2025 年度名录", source: officialSources.annual2025 },
-    { index: "02", label: "2024 年度名录", source: officialSources.annual2024 },
-    { index: "03", label: "2023 年度名录", source: officialSources.annual2023 },
-    ...(has2022 ? [{ index: "04", label: "2022 年度大事记", source: officialSources.annual2022 }] : [])
-  ];
-  const title = document.querySelector(".district-title");
-  if (title) {
-    title.innerHTML = "<span>官方资料来源</span><span>可追溯</span>";
-  }
-  dom.districtBars.innerHTML = sources.map((item) => `
-    <a class="source-row" href="${item.source.url}" target="_blank" rel="noopener noreferrer">
-      <span class="source-index">${item.index}</span>
-      <span>
-        <strong>${item.label}</strong>
-        <small>${item.source.publisher}</small>
-      </span>
-      <span aria-hidden="true">↗</span>
-    </a>
-  `).join("");
-}
-
-function renderInsight(totals, records) {
+function renderTrendChart(records) {
   const current = getLatestSnapshot(records);
-  const currentIndex = current ? annualData.findIndex((item) => item.year === current.year) : -1;
-  const selectedBaseline = records
-    .filter((item) => current && item.year < current.year && Number.isFinite(item.traditionalPlaceNames))
-    .at(0);
-  const previous = selectedBaseline || (currentIndex > 0
-    ? annualData.slice(0, currentIndex).reverse().find((item) => Number.isFinite(item.traditionalPlaceNames))
-    : null);
-  if (current && previous && current.traditionalPlaceNames !== previous.traditionalPlaceNames) {
-    const difference = current.traditionalPlaceNames - previous.traditionalPlaceNames;
-    dom.growthNumber.textContent = `${difference >= 0 ? "+" : ""}${formatInteger(difference)}`;
-    dom.growthNumber.nextElementSibling.textContent = "传统地名较上一版名录";
-    dom.insightCopy.textContent = `传统地名由 ${previous.year} 年的 ${formatInteger(previous.traditionalPlaceNames)} 个增至 ${current.year} 年的 ${formatInteger(current.traditionalPlaceNames)} 个，反映保护对象认定与名录更新持续推进。`;
-  } else {
-    dom.growthNumber.textContent = current ? `${current.worldHeritage}` : "—";
-    dom.growthNumber.nextElementSibling.textContent = "世界文化遗产";
-    dom.insightCopy.textContent = "北京中轴线于 2024 年列入《世界遗产名录》。官方资料显示，北京世界文化遗产数量达到 8 项。";
+  dom.analysisGrid.dataset.trendView = state.trendView;
+  dom.trendViewButtons.forEach((button) => {
+    const active = button.dataset.trendView === state.trendView;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
+  if (!current) {
+    dom.trendChart.innerHTML = `<div class="case-empty">当前时段暂无官方指标快照</div>`;
+    dom.trendTitle.textContent = "暂无可用数据";
+    dom.trendCaption.textContent = "官方公开资料";
+    dom.chartFootnoteText.textContent = "请调整年度，或查看该年度可用的案例资料。";
+    return;
   }
-  renderDistricts(records);
+  if (state.trendView === "region") {
+    renderRegionTrend();
+    return;
+  }
+  renderTypeTrend(current);
 }
 
 function renderSummary(totals, records, periodCases) {
@@ -640,6 +851,19 @@ function renderSummary(totals, records, periodCases) {
 
   dom.heroRange.textContent = records.length ? selectedRangeLabel : rangeLabel;
   dom.heroSummary.textContent = current ? `官方数据截至 ${current.asOf}` : "案例资料专题";
+  dom.selectedYearLabel.textContent = current?.year || "—";
+  dom.selectedYearCoverage.textContent = current?.dataStatus === "partial" ? "部分快照" : "完整快照";
+  const currentSource = current?.year === 2022
+    ? officialSources.annual2022
+    : current?.year === 2023
+      ? officialSources.annual2023
+      : current?.year === 2024
+        ? officialSources.annual2024
+        : officialSources.annual2025;
+  dom.sourceYearPageLink.href = currentSource.url;
+  dom.sourceYearPageLink.textContent = `${current?.year || ""} 年度发布页 ↗`;
+  dom.sourceYearPdfLink.href = currentSource.pdf;
+  dom.sourceYearPdfLink.textContent = current?.year === 2022 ? "年度大事记 PDF ↗" : "保护对象名录 PDF ↗";
   dom.reportRange.textContent = `${dateDisplay(state.start, true)} — ${dateDisplay(state.end, true)}`;
   dom.exportRange.textContent = dom.reportRange.textContent;
   const firstAvailableYear = records[0]?.year;
@@ -650,31 +874,162 @@ function renderSummary(totals, records, periodCases) {
     ? `筛选时段：${dateDisplay(state.start)} — ${dateDisplay(state.end)} · 最新快照截至 ${current.asOf}${coverageNote}`
     : `筛选时段：${dateDisplay(state.start)} — ${dateDisplay(state.end)} · 暂无指标快照`;
 
-  if (state.scene === "cases") {
-    dom.summaryTitle.textContent = "以真实项目，记录名城变化";
-    dom.summaryCopy.textContent = `当前时段呈现 ${periodCases.length} 个来自北京市官方年度发布的项目案例，从实施方式、开放利用和公众体验等层面记录名城保护进展。`;
-    dom.summaryInsight.textContent = periodCases.length
-      ? `已引用 ${periodCases.length} 个官方案例，覆盖 ${new Set(periodCases.map((item) => item.theme)).size} 类工作主题。`
-      : "当前时段暂无可展示案例，请调整筛选时段。";
-    dom.availableStatus.classList.add("case-mode");
-    dom.availableStatus.innerHTML = `<span class="status-dot"></span>${periodCases.length ? "官方案例视图" : "暂无可用案例"}`;
-    return;
-  }
-
-  dom.summaryTitle.textContent = current ? "名城保护家底，清晰可查" : "当前时段暂无官方指标快照";
-  dom.summaryCopy.textContent = current
-    ? "本页数据来自北京市规划和自然资源委员会发布的年度名城保护大事记及保护对象名录。指标展示的是官方认定和公布的存量家底，不与项目数量或投资额混算。"
+  const isPartial = current?.dataStatus === "partial";
+  summaryContent.title = current
+    ? isPartial ? "2022 年部分名录已发布" : "名城保护家底，清晰可查"
+    : "当前时段暂无官方指标快照";
+  summaryContent.copy = current
+    ? isPartial
+      ? "2022 年度大事记已公布传统地名保护名录和部分项目进展，但未发布包含全部保护对象的年度统计表。本页只展示可核实数据。"
+      : "本页数据来自北京市规划和自然资源委员会发布的年度名城保护大事记及保护对象名录。指标展示的是官方认定和公布的存量家底，不与项目数量或投资额混算。"
     : "请调整筛选时段，或在案例视图中查看当前时段可用的官方项目资料。";
-  dom.summaryInsight.textContent = current
-    ? `截至 ${current.asOf}，北京共有世界文化遗产 ${current.worldHeritage} 项、历史建筑 ${formatInteger(current.historicBuildings)} 处/栋、历史文化街区 ${current.historicDistricts} 片。`
+  summaryContent.insight = current
+    ? isPartial
+      ? `截至 ${current.asOf}，已公开传统地名保护名录 ${formatInteger(current.traditionalPlaceNames)} 个；其他完整保护对象快照未发布。`
+      : `截至 ${current.asOf}，北京共有世界文化遗产 ${current.worldHeritage} 项、历史建筑 ${formatInteger(current.historicBuildings)} 处/栋、历史文化街区 ${current.historicDistricts} 片。`
     : "暂无可用指标快照。";
   dom.availableStatus.classList.remove("case-mode");
   const coverageLabel = firstAvailableYear === current?.year
-    ? `${current.year} 年度快照`
+    ? `${current.year} 年度${isPartial ? "部分" : ""}快照`
     : `${firstAvailableYear}—${current?.year} 可比快照`;
   dom.availableStatus.innerHTML = current
     ? `<span class="status-dot"></span>官方公开数据 · ${coverageLabel}`
     : `<span class="status-dot"></span>暂无官方指标快照`;
+}
+
+function renderRegionMap(current, periodCases) {
+  const useCumulative = state.regionMapMode === "cumulative";
+  const regionCounts = Object.fromEntries(regions.map((region) => {
+    const count = useCumulative
+      ? cases.filter((item) => item.regions?.includes(region.id)).length
+      : periodCases.filter((item) => item.regions?.includes(region.id)).length;
+    return [region.id, count];
+  }));
+  const maxCount = Math.max(1, ...Object.values(regionCounts));
+  const opacityForCount = (count) => count === 0
+    ? 0.035
+    : 0.12 + Math.sqrt(count / maxCount) * 0.58;
+  const selectedRegion = regions.find((region) => region.id === state.regionFilter);
+
+  const mapRegions = regionMapShapes.map((shape) => {
+    const region = regions.find((item) => item.id === shape.id);
+    const count = regionCounts[shape.id] || 0;
+    const selected = state.regionFilter === shape.id;
+    const commonAttributes = `
+      class="region-map-region ${selected ? "selected" : ""} ${shape.id === "central-axis" ? "central-axis" : ""}"
+      data-region-id="${shape.id}"
+      role="button"
+      tabindex="0"
+      aria-pressed="${selected}"
+      aria-label="${region.name}，${useCumulative ? "累计" : `${current.year} 年`}关联 ${count} 个官方案例"
+    `;
+    if (shape.id === "central-axis") {
+      return `
+        <g ${commonAttributes}>
+          <title>${region.name}：${count} 个已收录官方案例</title>
+          <line class="map-axis-hit" x1="340" y1="310" x2="340" y2="328"></line>
+          <line class="map-axis-hit" x1="340" y1="366" x2="340" y2="375"></line>
+          <rect class="map-axis-label-hit" x="362" y="292" width="86" height="46"></rect>
+          <line class="map-axis-line" x1="340" y1="310" x2="340" y2="375"></line>
+          <circle class="map-axis-node" cx="340" cy="310" r="4"></circle>
+          <circle class="map-axis-node" cx="340" cy="375" r="4"></circle>
+          <text class="region-map-label axis-label" x="${shape.labelX}" y="${shape.labelY}">${shape.label}</text>
+          <text class="region-map-count axis-count" x="${shape.countX}" y="${shape.countY}">${count} 案例</text>
+        </g>
+      `;
+    }
+    return `
+      <g ${commonAttributes}>
+        <title>${region.name}：${count} 个已收录官方案例</title>
+        <path class="region-map-shape" d="${shape.path}" fill-opacity="${opacityForCount(count)}"></path>
+        <text class="region-map-label" x="${shape.labelX}" y="${shape.labelY}">${shape.label}</text>
+        <text class="region-map-count" x="${shape.countX}" y="${shape.countY}">${count} 案例</text>
+      </g>
+    `;
+  }).join("");
+
+  const selectedCurrentCases = selectedRegion
+    ? periodCases.filter((item) => item.regions?.includes(selectedRegion.id))
+    : [];
+  const selectedAllCases = selectedRegion
+    ? cases.filter((item) => item.regions?.includes(selectedRegion.id))
+    : [];
+  const currentTotal = periodCases.length;
+  const coveredCurrentRegions = new Set(periodCases.flatMap((item) => item.regions || [])).size;
+  const detailCases = selectedCurrentCases.slice(0, 3).map((item) => `
+    <li>
+      <span>${item.year} · ${item.theme}</span>
+      <strong>${item.title}</strong>
+    </li>
+  `).join("");
+
+  const detailMarkup = selectedRegion
+    ? `
+      <div class="map-detail-head">
+        <span>${selectedRegion.short}</span>
+        <h3>${selectedRegion.name}</h3>
+        <p>${selectedRegion.description}</p>
+      </div>
+      <div class="map-detail-metrics">
+        <div><strong>${selectedCurrentCases.length}</strong><span>本年度案例</span></div>
+        <div><strong>${selectedAllCases.length}</strong><span>2022—2025 累计</span></div>
+      </div>
+      <div class="map-detail-cases">
+        <span>本年度代表案例</span>
+        ${detailCases
+          ? `<ul>${detailCases}</ul>`
+          : `<p>本年度暂无已收录关联案例，可切换年度或查看其他区域。</p>`}
+      </div>
+      <a class="map-detail-link" href="#cases">查看筛选后的案例 <span aria-hidden="true">→</span></a>
+    `
+    : `
+      <div class="map-detail-head">
+        <span>空间导读</span>
+        <h3>从区域看案例证据</h3>
+        <p>颜色越深，表示该区域已收录的官方案例关联越多。点击地图区域可筛选案例。</p>
+      </div>
+      <div class="map-detail-metrics">
+        <div><strong>${currentTotal}</strong><span>${current.year} 年案例</span></div>
+        <div><strong>${coveredCurrentRegions}</strong><span>覆盖重点区域</span></div>
+        <div><strong>${useCumulative ? cases.length : currentTotal}</strong><span>${useCumulative ? "累计案例" : "本年度案例"}</span></div>
+      </div>
+      <div class="map-detail-guide">
+        <span>阅读提示</span>
+        <p>同一案例可关联多个区域，因此区域案例数不能相加。地图位置为空间示意，不作为行政边界或项目范围使用。</p>
+      </div>
+      <a class="map-detail-link" href="#cases">查看本年度案例 <span aria-hidden="true">→</span></a>
+    `;
+
+  return `
+    <div class="region-map-layout">
+      <div class="region-map-panel">
+        <div class="region-map-toolbar">
+          <div class="map-mode-switch" role="group" aria-label="切换地图统计口径">
+            <button class="${useCumulative ? "active" : ""}" data-map-mode="cumulative" type="button" aria-pressed="${useCumulative}">累计关联</button>
+            <button class="${useCumulative ? "" : "active"}" data-map-mode="current" type="button" aria-pressed="${!useCumulative}">本年度</button>
+          </div>
+          <div class="map-legend" aria-label="案例关联强度图例">
+            <span>关联较少</span>
+            <i></i><i></i><i></i><i></i>
+            <span>关联较多</span>
+          </div>
+        </div>
+        <div class="region-map-canvas">
+          <svg class="region-map-svg" viewBox="0 0 720 500" role="img" aria-labelledby="regionMapTitle regionMapDesc">
+            <title id="regionMapTitle">北京历史文化名城重点区域官方案例关联示意地图</title>
+            <desc id="regionMapDesc">在北京市行政区划简化底图上，呈现老城、三山五园、三条文化带和北京中轴线的官方案例关联数量，区域可点击筛选。</desc>
+            <image class="region-map-district-base" href="assets/beijing-districts.svg" x="0" y="0" width="720" height="500"></image>
+            ${mapRegions}
+          </svg>
+        </div>
+        <div class="region-map-footnote">
+          <span>空间示意</span>
+          <p>行政底图按公开区划矢量简化，仅作方位参考；主题区域不代表行政边界、精确面积或项目空间范围。</p>
+        </div>
+      </div>
+      <aside class="region-map-detail ${selectedRegion ? "has-selection" : ""}">${detailMarkup}</aside>
+    </div>
+  `;
 }
 
 function renderThemes(totals, records, periodCases) {
@@ -683,25 +1038,125 @@ function renderThemes(totals, records, periodCases) {
     dom.themeGrid.innerHTML = `<div class="case-empty">当前时段暂无官方指标快照</div>`;
     return;
   }
-  const maxValue = Math.max(...themes.map((theme) => current[theme.key]));
+  dom.themeGrid.classList.toggle("region-mode", state.classification === "region");
 
-  dom.themeGrid.innerHTML = themes.map((theme, index) => {
-    const value = current[theme.key];
-    const progress = Math.max(10, Math.sqrt(value / maxValue) * 100);
+  if (state.classification === "region") {
+    dom.themesTitle.textContent = "重点区域";
+    dom.classificationNote.textContent = "按历史文化名城重点区域观察官方案例与数据覆盖；对象统计需空间落图后去重。";
+    dom.classificationSourceLink.href = officialSources.plan2030.url;
+    dom.classificationSourceLink.textContent = "查看区域规划依据 ↗";
+    dom.themeGrid.innerHTML = renderRegionMap(current, periodCases);
+    return;
+  }
 
+  dom.themesTitle.textContent = "11 类保护对象";
+  dom.classificationNote.textContent = "严格依据《北京历史文化名城保护条例》第十四条，展示 11 类法定保护对象。";
+  dom.classificationSourceLink.href = "https://www.beijing.gov.cn/zhengce/dfxfg/202102/t20210207_2278719.html";
+  dom.classificationSourceLink.textContent = "查看分类依据 ↗";
+  dom.themeGrid.innerHTML = themes.map((theme) => {
+    const hasQuantitativeValue = theme.key && Number.isFinite(current[theme.key]);
+    const isQualitative = !theme.key;
     return `
-      <article class="theme-card">
+      <article class="theme-card ${hasQuantitativeValue ? "" : "unavailable"}">
         <span class="theme-number">${theme.short}</span>
         <h3 class="theme-name">${theme.name}</h3>
         <div class="theme-value">
-          <strong>${formatInteger(value)}</strong>
-          <span>${theme.unit}</span>
+          <strong>${hasQuantitativeValue ? formatInteger(current[theme.key]) : "—"}</strong>
+          <span>${hasQuantitativeValue ? theme.unit : isQualitative ? "定性保护" : "未发布"}</span>
         </div>
         <p class="theme-desc">${theme.description}</p>
-        <div class="theme-progress" aria-hidden="true"><span style="width:${progress}%"></span></div>
+        <div class="theme-status">${hasQuantitativeValue ? "已发布" : isQualitative ? "规划管控" : `${current.year} 年未发布`}</div>
       </article>
     `;
   }).join("");
+}
+
+function renderPlanTargets() {
+  const typeLabels = {
+    growth: "数量增长",
+    ratio: "比例目标",
+    cumulative: "五年累计"
+  };
+  const typeDescriptions = {
+    growth: "保持现有家底并持续增加，规划不预设统一增幅。",
+    ratio: "以 2025 年基期与 2030 年目标方向对照展示。",
+    cumulative: "展示 2026—2030 年五年实施期内需要形成的任务量。"
+  };
+  const filtered = state.planFilter === "all"
+    ? planTargets
+    : planTargets.filter((item) => item.kind === state.planFilter);
+
+  dom.planCount.textContent = `${filtered.length} 项指标`;
+  const groups = ["growth", "ratio", "cumulative"]
+    .map((kind) => ({ kind, items: filtered.filter((item) => item.kind === kind) }))
+    .filter((group) => group.items.length);
+
+  dom.planGrid.innerHTML = groups.map((group) => `
+    <section class="plan-chart-group" data-plan-kind="${group.kind}">
+      <div class="plan-chart-group-head">
+        <strong>${typeLabels[group.kind]}</strong>
+        <span>${group.items.length} 项</span>
+        <p>${typeDescriptions[group.kind]}</p>
+      </div>
+      <div class="plan-chart-rows">
+        ${group.items.map((item) => planChartRow(item)).join("")}
+      </div>
+    </section>
+  `).join("");
+}
+
+function planChartRow(item) {
+    const targetText = item.kind === "growth"
+      ? "持续增加"
+      : item.kind === "ratio" && item.target === "增加"
+        ? "比例提高"
+        : `${item.target}${item.unit}`;
+    const baselineText = item.baseline === "—"
+      ? "—"
+      : `${item.baseline}${item.unit}`;
+
+  const baselineNumber = Number(item.baseline.replaceAll(",", ""));
+  const targetNumber = Number(String(item.target).replace(/[^\d.]/g, ""));
+  const hasRatioRange = item.kind === "ratio" && Number.isFinite(baselineNumber) && Number.isFinite(targetNumber);
+  let visual = `
+    <div class="plan-direction-track" aria-label="${baselineText} 向 ${targetText} 发展">
+      <span class="plan-baseline-node"></span>
+      <span class="plan-direction-line" aria-hidden="true"></span>
+      <span class="plan-target-arrow" aria-hidden="true">→</span>
+    </div>
+  `;
+  if (hasRatioRange) {
+    visual = `
+      <div class="plan-ratio-track" aria-label="从 ${baselineText} 提高到 ${targetText}">
+        <span class="plan-ratio-fill" style="width:${Math.min(100, baselineNumber)}%"></span>
+        <span class="plan-ratio-marker" style="left:${Math.min(100, baselineNumber)}%"></span>
+        <span class="plan-ratio-target" style="left:${Math.min(100, targetNumber)}%"></span>
+      </div>
+      <div class="plan-ratio-scale"><span>0</span><span>100${item.unit}</span></div>
+    `;
+  } else if (item.kind === "cumulative") {
+    visual = `
+      <div class="plan-cumulative-track" aria-label="五年累计目标 ${targetText}">
+        <i></i><i></i><i></i><i></i><i class="target"></i>
+      </div>
+      <div class="plan-ratio-scale"><span>2026</span><span>2030 · ${targetText}</span></div>
+    `;
+  }
+
+  return `
+    <article class="plan-chart-row">
+      <div class="plan-row-label">
+        <span>${item.category}</span>
+        <h3>${item.name}</h3>
+      </div>
+      <div class="plan-row-visual">${visual}</div>
+      <div class="plan-row-values">
+        <span><small>2025 基期</small><strong>${baselineText}</strong></span>
+        <i aria-hidden="true">→</i>
+        <span><small>2030 目标</small><strong>${targetText}</strong></span>
+      </div>
+    </article>
+  `;
 }
 
 function sceneMeta(scene) {
@@ -715,10 +1170,9 @@ function sceneMeta(scene) {
   return mapping[scene] || "案例场景示意";
 }
 
-function caseCard(caseItem, index) {
-  const cardClass = index === 0 ? "featured" : index === 1 ? "related" : "";
+function caseCard(caseItem) {
   return `
-    <article class="case-card ${cardClass}" data-case-id="${caseItem.id}" tabindex="0" role="button" aria-label="查看案例：${escapeHtml(caseItem.title)}">
+    <article class="case-card" data-case-id="${caseItem.id}" tabindex="0" role="button" aria-label="查看案例：${escapeHtml(caseItem.title)}">
       <div class="case-visual">
         <span class="case-year">${caseItem.year}</span>
         <img
@@ -726,7 +1180,7 @@ function caseCard(caseItem, index) {
           src="${caseItem.image}"
           alt="${escapeHtml(caseItem.imageCaption)}"
           loading="eager"
-          decoding="sync"
+          decoding="async"
         />
         <div class="case-photo-scrim"></div>
         <span class="scene-caption">${caseItem.imageCredit}</span>
@@ -749,13 +1203,19 @@ function caseCard(caseItem, index) {
 }
 
 function renderCases(periodCases) {
+  const sourceCases = state.regionFilter
+    ? periodCases.filter((item) => item.regions?.includes(state.regionFilter))
+    : periodCases;
   const filtered = state.caseFilter === "全部"
-    ? periodCases
-    : periodCases.filter((item) => item.theme === state.caseFilter);
+    ? sourceCases
+    : sourceCases.filter((item) => item.theme === state.caseFilter);
+  const region = regions.find((item) => item.id === state.regionFilter);
+  dom.caseRegionLabel.hidden = !region;
+  dom.caseRegionLabel.textContent = region ? `区域：${region.name}` : "";
 
   dom.caseCount.textContent = String(filtered.length).padStart(2, "0");
   dom.caseGrid.innerHTML = filtered.length
-    ? filtered.map((item, index) => caseCard(item, index)).join("")
+    ? filtered.map((item) => caseCard(item)).join("")
     : `<div class="case-empty">当前时段与筛选条件下暂无可展示案例<br />正式版会提示补充资料或切换时段。</div>`;
   hydrateCasePhotos(dom.caseGrid);
 }
@@ -775,28 +1235,12 @@ function hydrateCasePhotos(root) {
   });
 }
 
-function renderMiniMosaic(periodCases) {
-  const gradients = [
-    "linear-gradient(145deg, #b58b63, #553b29)",
-    "linear-gradient(145deg, #476c61, #1e3932)",
-    "linear-gradient(145deg, #a12a2d, #5e171a)",
-    "linear-gradient(145deg, #cfb47e, #8e683e)"
-  ];
-  const items = periodCases.slice(0, 3);
-  dom.miniCaseMosaic.innerHTML = items.map((item, index) => `
-    <div class="mosaic-item" style="--mosaic:${gradients[index]}">
-      <span>${item.title.split("：")[0]}</span>
-    </div>
-  `).join("");
-}
-
-function renderNoData(periodCases) {
-  const isCaseMode = state.scene === "cases";
-  dom.analysisGrid.hidden = isCaseMode;
-  dom.noDataPanel.hidden = !isCaseMode;
-  if (isCaseMode) {
-    renderMiniMosaic(periodCases);
-  }
+function renderClassificationUi() {
+  dom.classificationButtons.forEach((button) => {
+    const active = button.dataset.classification === state.classification;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
 }
 
 function renderAll() {
@@ -804,66 +1248,20 @@ function renderAll() {
   const current = getLatestSnapshot(records);
   const periodCases = getPeriodCases();
 
+  renderClassificationUi();
   renderSummary(current, records, periodCases);
-  renderMetrics(current, records, periodCases);
   renderTrendChart(records);
-  renderInsight(current, records);
   renderThemes(current, records, periodCases);
+  renderPlanTargets();
   renderCases(periodCases);
-  renderNoData(periodCases);
 }
 
 function selectPreset(period) {
-  state.period = period;
-  state.scene = "data";
-  if (period === "1y") {
-    state.start = "2025-01-01";
-    state.end = "2025-12-31";
-  } else if (period === "3y") {
-    state.start = "2023-01-01";
-    state.end = "2025-12-31";
-  } else {
-    state.start = "2021-01-01";
-    state.end = "2025-12-31";
-  }
-  dom.startInput.value = state.start;
-  dom.endInput.value = state.end;
+  state.period = String(period);
+  state.start = `${period}-01-01`;
+  state.end = `${period}-12-31`;
   dom.presetButtons.forEach((button) => {
-    button.classList.toggle("active", button.dataset.period === period);
-  });
-  dom.sceneButtons.forEach((button) => {
-    button.classList.toggle("active", button.dataset.scene === "data");
-  });
-  renderAll();
-}
-
-function applyCustomRange() {
-  const start = dom.startInput.value;
-  const end = dom.endInput.value;
-  if (!start || !end) {
-    showToast("请选择完整的起止日期");
-    return;
-  }
-  if (start > end) {
-    showToast("开始日期不能晚于结束日期");
-    return;
-  }
-  if (start < datasetStart || end > datasetEnd) {
-    showToast(`请选择 ${datasetStart.slice(0, 4)}—${datasetEnd.slice(0, 4)} 年范围内的日期`);
-    return;
-  }
-  state.start = start;
-  state.end = end;
-  state.period = "custom";
-  dom.presetButtons.forEach((button) => button.classList.remove("active"));
-  renderAll();
-  showToast(`已切换至 ${dateDisplay(start, true)} — ${dateDisplay(end, true)}`);
-}
-
-function setScene(scene) {
-  state.scene = scene;
-  dom.sceneButtons.forEach((button) => {
-    button.classList.toggle("active", button.dataset.scene === scene);
+    button.classList.toggle("active", button.dataset.period === String(period));
   });
   renderAll();
 }
@@ -935,24 +1333,21 @@ function openCaseModal(caseId) {
 }
 
 function previewDeckMarkup() {
-  const title = state.scene === "cases" ? "北京名城体检<br />官方案例汇编" : "北京名城体检<br />保护对象家底";
-  const subtitle = state.scene === "cases" ? "指标资料不足时的案例化成果呈现" : "MVP 生成稿";
   return `
     <div class="preview-slide">
       <span class="preview-label">BEIJING HERITAGE REVIEW</span>
-      <h3>${title}</h3>
-      <p>${dom.reportRange.textContent} · ${subtitle}</p>
+      <h3>北京名城体检<br />保护对象家底</h3>
+      <p>${dom.reportRange.textContent} · MVP 生成稿</p>
       <span class="preview-number">01</span>
     </div>
   `;
 }
 
 function previewReportMarkup() {
-  const title = state.scene === "cases" ? "北京名城体检<br />官方案例报告" : "北京名城体检<br />保护对象家底报告";
   return `
     <div class="preview-slide report-preview">
       <span class="preview-label">北京市名城保护工作成效报告</span>
-      <h3>${title}</h3>
+      <h3>北京名城体检<br />保护对象家底报告</h3>
       <p>${dom.reportRange.textContent}<br />MVP · 自动生成预览</p>
       <span class="preview-number">R</span>
     </div>
@@ -960,11 +1355,8 @@ function previewReportMarkup() {
 }
 
 function generatedPagesMarkup(format) {
-  const caseMode = state.scene === "cases";
   if (format === "ppt") {
-    const slideNames = caseMode
-      ? ["封面", "资料说明", "案例总览", "案例一", "案例二", "案例三", "观察与展望", "资料来源"]
-      : ["封面", "数据摘要", "对象家底", "五类保护对象", "官方项目案例", "信息说明", "资料来源", "结束页"];
+    const slideNames = ["封面", "数据摘要", "对象家底", "11类保护对象", "官方项目案例", "信息说明", "资料来源", "结束页"];
     return slideNames.map((name, index) => `
       <div class="mini-slide">
         <span>SLIDE ${String(index + 1).padStart(2, "0")}</span>
@@ -973,9 +1365,7 @@ function generatedPagesMarkup(format) {
     `).join("");
   }
 
-  const chapters = caseMode
-    ? ["封面", "资料说明", "案例综述", "典型案例", "实施特点", "展望", "资料来源"]
-    : ["封面", "核心摘要", "对象家底", "分类数据", "典型案例", "展望", "资料来源"];
+  const chapters = ["封面", "核心摘要", "对象家底", "分类数据", "典型案例", "展望", "资料来源"];
   return chapters.map((name, index) => `
     <div class="mini-slide">
       <span>CHAPTER ${String(index + 1).padStart(2, "0")}</span>
@@ -985,7 +1375,6 @@ function generatedPagesMarkup(format) {
 }
 
 function renderExportModal() {
-  const caseMode = state.scene === "cases";
   exportState.status = "idle";
   exportState.resultHtml = "";
   dom.exportPreview.classList.remove("generated");
@@ -1003,42 +1392,26 @@ function renderExportModal() {
   });
 
   if (exportState.format === "ppt") {
-    dom.exportTitle.textContent = caseMode ? "生成当前时段案例汇报" : "生成当前时段工作汇报";
+    dom.exportTitle.textContent = "生成当前年度工作汇报";
     dom.exportFormat.textContent = "PPTX";
-    dom.exportChecklist.innerHTML = caseMode
-      ? `
-        <li>当前时段资料状态说明</li>
-        <li>可引用案例总览</li>
-        <li>案例方法与实施成效</li>
-        <li>阶段观察与工作展望</li>
-        <li>资料来源与使用说明</li>
-      `
-      : `
-        <li>官方公开数据快照</li>
-        <li>保护对象存量结构</li>
-        <li>五类保护对象家底</li>
-        <li>官方发布项目案例</li>
-        <li>政府网站来源与口径</li>
-      `;
+    dom.exportChecklist.innerHTML = `
+      <li>官方公开数据快照</li>
+      <li>保护对象存量结构</li>
+      <li>11 类法定保护对象</li>
+      <li>官方发布项目案例</li>
+      <li>政府网站来源与口径</li>
+    `;
     dom.exportPreview.innerHTML = `${previewDeckMarkup()}<div class="preview-pages">${generatedPagesMarkup("ppt")}</div>`;
   } else {
-    dom.exportTitle.textContent = caseMode ? "生成当前时段案例报告" : "生成当前时段成效报告";
+    dom.exportTitle.textContent = "生成当前年度成效报告";
     dom.exportFormat.textContent = "DOCX";
-    dom.exportChecklist.innerHTML = caseMode
-      ? `
-        <li>可编辑的报告正文</li>
-        <li>资料状态与口径说明</li>
-        <li>案例综述与实施特点</li>
-        <li>典型案例与图片说明</li>
-        <li>结语与资料来源</li>
-      `
-      : `
-        <li>可编辑的报告正文</li>
-        <li>官方保护对象存量数据</li>
-        <li>五类保护对象家底</li>
-        <li>官方发布项目案例</li>
-        <li>结语、来源与数据口径</li>
-      `;
+    dom.exportChecklist.innerHTML = `
+      <li>可编辑的报告正文</li>
+      <li>官方保护对象存量数据</li>
+      <li>11 类法定保护对象</li>
+      <li>官方发布项目案例</li>
+      <li>结语、来源与数据口径</li>
+    `;
     dom.exportPreview.innerHTML = `${previewReportMarkup()}<div class="preview-pages">${generatedPagesMarkup("report")}</div>`;
   }
 }
@@ -1069,57 +1442,52 @@ function getExportModel() {
   const records = getSelectedRecords();
   const current = getLatestSnapshot(records);
   const periodCases = getPeriodCases();
-  const caseMode = state.scene === "cases";
-  const coveredThemes = new Set(periodCases.map((item) => item.theme)).size;
-  const metrics = caseMode
-    ? [
-        { label: "官方发布案例", value: periodCases.length, unit: "个" },
-        { label: "覆盖工作主题", value: coveredThemes, unit: "类" },
-        { label: "覆盖发布年度", value: new Set(periodCases.map((item) => item.year)).size, unit: "年" },
-        { label: "官方资料来源", value: 2, unit: "份" }
-      ]
-    : [
-        { label: "传统地名", value: formatInteger(current?.traditionalPlaceNames || 0), unit: "个" },
-        { label: "世界文化遗产", value: formatInteger(current?.worldHeritage || 0), unit: "项" },
-        { label: "历史建筑", value: formatInteger(current?.historicBuildings || 0), unit: "处/栋" },
-        { label: "历史文化街区", value: formatInteger(current?.historicDistricts || 0), unit: "片" }
-      ];
+  const metrics = [
+    { label: "传统地名", value: formatMetricValue(current?.traditionalPlaceNames), unit: "个" },
+    { label: "世界文化遗产", value: formatMetricValue(current?.worldHeritage), unit: "项" },
+    { label: "历史建筑", value: formatMetricValue(current?.historicBuildings), unit: "处/栋" },
+    { label: "历史文化街区", value: formatMetricValue(current?.historicDistricts), unit: "片" }
+  ];
 
   const snapshotRows = [
-    { label: "传统地名", value: current?.traditionalPlaceNames || 0, unit: "个" },
-    { label: "历史建筑", value: current?.historicBuildings || 0, unit: "处/栋" },
-    { label: "文保单位合计", value: (current?.nationalProtected || 0) + (current?.municipalProtected || 0), unit: "处" },
-    { label: "历史文化街区", value: current?.historicDistricts || 0, unit: "片" },
-    { label: "中国传统村落", value: current?.traditionalVillages || 0, unit: "处" },
-    { label: "世界文化遗产", value: current?.worldHeritage || 0, unit: "项" }
+    { label: "传统地名", value: current?.traditionalPlaceNames, display: formatMetricValue(current?.traditionalPlaceNames), unit: "个" },
+    { label: "历史建筑", value: current?.historicBuildings, display: formatMetricValue(current?.historicBuildings), unit: "处/栋" },
+    { label: "文保单位合计", value: current?.protectedUnits, display: formatMetricValue(current?.protectedUnits), unit: "处" },
+    { label: "历史文化街区", value: current?.historicDistricts, display: formatMetricValue(current?.historicDistricts), unit: "片" },
+    { label: "中国传统村落", value: current?.traditionalVillages, display: formatMetricValue(current?.traditionalVillages), unit: "处" },
+    { label: "世界文化遗产", value: current?.worldHeritage, display: formatMetricValue(current?.worldHeritage), unit: "项" }
   ];
 
   return {
-    scene: state.scene,
-    documentTitle: caseMode ? "北京名城体检_官方案例" : "北京名城体检_官方公开数据",
-    coverSubtitle: caseMode ? "北京名城保护官方案例" : "北京历史文化名城保护对象家底",
+    scene: "data",
+    documentTitle: "北京名城体检_官方公开数据",
+    coverSubtitle: "北京历史文化名城保护对象家底",
     periodLabel: dom.reportRange.textContent,
-    summary: dom.summaryCopy.textContent,
-    insight: dom.summaryInsight.textContent,
+    summary: summaryContent.copy,
+    insight: summaryContent.insight,
     metrics,
-    metricTitle: caseMode ? "案例资料概况" : "官方保护对象",
-    metricNote: caseMode
-      ? "以北京市官方年度发布中的真实项目记录阶段工作。"
-      : `名录数据截至 ${current?.asOf || "最新公开版本"}；不同对象类型单位不同，不作合计。`,
-    dataStatus: caseMode ? "官方案例模式" : "官方名录快照",
+    metricTitle: "官方保护对象",
+    metricNote: current?.dataStatus === "partial"
+        ? `名录数据截至 ${current.asOf}；本年度仅部分对象数据已公开发布。`
+        : `名录数据截至 ${current?.asOf || "最新公开版本"}；不同对象类型单位不同，不作合计。`,
+    dataStatus: current?.dataStatus === "partial" ? "部分年度快照" : "官方名录快照",
     trend: {
-      labels: snapshotRows.map((row) => row.label),
-      projects: snapshotRows.map((row) => row.value),
+      labels: snapshotRows.filter((row) => Number.isFinite(row.value)).map((row) => row.label),
+      projects: snapshotRows.filter((row) => Number.isFinite(row.value)).map((row) => row.value),
       archives: []
     },
     snapshotRows,
     trendDescription: dom.chartFootnoteText.textContent,
-    growthLabel: dom.growthNumber.textContent,
-    growthDescription: dom.insightCopy.textContent,
+    growthLabel: (() => {
+      const stats = getTypeTrendStats();
+      const placeNames = stats.find((item) => item.theme.key === "traditionalPlaceNames");
+      return placeNames ? `+${formatInteger(placeNames.delta)}` : "—";
+    })(),
+    growthDescription: summaryContent.insight,
     themes: themes.map((theme, index) => ({
       name: theme.name,
       description: theme.description,
-      value: current?.[theme.key] || 0,
+      value: theme.key && Number.isFinite(current?.[theme.key]) ? current[theme.key] : "—",
       unit: theme.unit
     })),
     cases: periodCases,
@@ -1209,11 +1577,28 @@ function presentationBaseCss() {
     .metric em { color:var(--red); font-size:12px; font-style:normal; }
     .chart-box { height:48%; margin-top:3%; padding:2% 3%; background:rgba(255,255,255,.55); }
     .chart-box svg { width:100%; height:100%; }
-    .themes-list { display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin-top:6%; }
-    .theme-item { min-height:200px; padding:20px; color:#fff8eb; background:var(--red); }
+    .chart-box .change-overview { display:grid; gap:8px; height:100%; }
+    .chart-box .change-summary { padding:6px 0; border-top:2px solid var(--ink); border-bottom:1px solid #d8d1c3; }
+    .chart-box .change-summary strong { font-family:"Aptos Display","Microsoft YaHei",sans-serif; font-size:15px; }
+    .chart-box .change-summary p,.chart-box .change-summary > span,.chart-box .change-bar-head,.chart-box .stable-summary,.chart-box .qualitative-summary,.chart-box .trend-detail { display:none; }
+    .chart-box .change-bar-chart { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+    .chart-box .change-bar-row { display:flex; flex-direction:column; gap:7px; min-height:118px; padding:9px; border:1px solid #d8d1c3; }
+    .chart-box .change-bar-label > span { font-size:8px; }
+    .chart-box .change-bar-label h4 { margin:2px 0; font-size:12px; }
+    .chart-box .change-bar-label small { font-size:8px; }
+    .chart-box .change-bar-track { height:12px; margin-top:3px; }
+    .chart-box .change-bar-track > span { display:block; height:100%; background:rgba(36,79,69,.55); }
+    .chart-box .change-bar-row.primary .change-bar-track > span { background:var(--red); }
+    .chart-box .change-bar-value { display:flex; gap:8px; align-items:baseline; text-align:left; }
+    .chart-box .change-bar-value strong { color:var(--green); font-family:"Aptos Display","Microsoft YaHei",sans-serif; font-size:16px; }
+    .chart-box .change-bar-row.primary .change-bar-value strong { color:var(--red); }
+    .chart-box .change-bar-value small { color:#6e7872; font-size:8px; }
+    .themes-list { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:5%; }
+    .theme-item { min-height:118px; padding:13px; color:#fff8eb; background:var(--red); }
     .theme-item:nth-child(even) { background:var(--green); }
     .theme-item small { opacity:.58; }
-    .theme-item h3 { margin-top:35%; font-size:22px; }
+    .theme-item h3 { margin-top:14px; font-size:14px; line-height:1.35; }
+    .theme-item strong { font-size:20px; }
     .case-slide-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; margin-top:4%; background:#d8d1c3; }
     .case-slide-card { min-height:260px; padding:24px; background:#faf8f2; }
     .case-slide-card span { color:var(--red); font-size:10px; }
@@ -1292,7 +1677,7 @@ function buildCasePresentationHtml(periodCases) {
             <div class="kicker">DATA NOTE</div>
             <h2>案例资料说明</h2>
             <div class="summary-box" style="padding:28px;margin-top:7%;color:#fff8eb;background:var(--ink)">
-              <p style="color:rgba(255,248,235,.74);font-size:18px">${dom.summaryCopy.textContent}</p>
+              <p style="color:rgba(255,248,235,.74);font-size:18px">${summaryContent.copy}</p>
             </div>
             <div class="metrics">
               <div class="metric"><span>可用阶段案例</span><strong>${periodCases.length}</strong><em>个</em></div>
@@ -1332,12 +1717,9 @@ function buildCasePresentationHtml(periodCases) {
 }
 
 function buildPresentationHtml(current, records, periodCases) {
-  if (state.scene === "cases") {
-    return buildCasePresentationHtml(periodCases);
-  }
   const chartSvg = dom.trendChart.innerHTML;
   const themeMarkup = themes.map((theme, index) => {
-    return `<div class="theme-item"><small>0${index + 1} / ${theme.short}</small><h3>${theme.name}</h3><strong>${formatInteger(current?.[theme.key] || 0)}</strong> ${theme.unit}</div>`;
+    return `<div class="theme-item"><small>${theme.short}</small><h3>${theme.name}</h3><strong>${theme.key ? formatMetricValue(current?.[theme.key]) : "—"}</strong> ${theme.unit}</div>`;
   }).join("");
   const selectedCases = periodCases.slice(0, 3);
   const caseMarkup = selectedCases.length
@@ -1363,26 +1745,26 @@ function buildPresentationHtml(current, records, periodCases) {
           </section>
           <section class="slide">
             <div class="kicker">STAGE OVERVIEW</div>
-            <h2>阶段总览</h2>
-            <p>${dom.summaryCopy.textContent}</p>
+            <h2>年度摘要</h2>
+            <p>${summaryContent.copy}</p>
             <div class="metrics">
-              <div class="metric"><span>历史建筑</span><strong>${formatInteger(current?.historicBuildings || 0)}</strong><em>处/栋</em></div>
-              <div class="metric"><span>历史文化街区</span><strong>${formatInteger(current?.historicDistricts || 0)}</strong><em>片</em></div>
-              <div class="metric"><span>中国传统村落</span><strong>${formatInteger(current?.traditionalVillages || 0)}</strong><em>处</em></div>
-              <div class="metric"><span>传统地名</span><strong>${formatInteger(current?.traditionalPlaceNames || 0)}</strong><em>个</em></div>
+              <div class="metric"><span>传统地名</span><strong>${formatMetricValue(current?.traditionalPlaceNames)}</strong><em>个</em></div>
+              <div class="metric"><span>世界文化遗产</span><strong>${formatMetricValue(current?.worldHeritage)}</strong><em>项</em></div>
+              <div class="metric"><span>历史建筑</span><strong>${formatMetricValue(current?.historicBuildings)}</strong><em>处/栋</em></div>
+              <div class="metric"><span>历史文化街区</span><strong>${formatMetricValue(current?.historicDistricts)}</strong><em>片</em></div>
             </div>
             <div class="slide-no">02</div>
           </section>
           <section class="slide">
-            <div class="kicker">HERITAGE INVENTORY</div>
-            <h2>保护对象存量结构</h2>
+            <div class="kicker">INVENTORY CHANGE</div>
+            <h2>2023—2025 名录变化</h2>
             <div class="chart-box">${chartSvg}</div>
-            <p>不同类型保护对象的认定单位和统计范围不同，条形使用平方根比例，仅用于同屏比较数量级。</p>
+            <p>以 2023 年完整名录为基期，展示 2025 年最新快照中的净变化；其余代表指标保持稳定。</p>
             <div class="slide-no">03</div>
           </section>
           <section class="slide dark">
             <div class="kicker">PROTECTED HERITAGE</div>
-            <h2>五类保护对象家底</h2>
+            <h2>11 类法定保护对象</h2>
             <div class="themes-list">${themeMarkup}</div>
             <div class="slide-no">04</div>
           </section>
@@ -1499,7 +1881,7 @@ function buildCaseReportHtml(periodCases) {
           </section>
           <section class="page">
             <h2>一、案例资料说明</h2>
-            <div class="summary-box"><p>${dom.summaryCopy.textContent}</p></div>
+            <div class="summary-box"><p>${summaryContent.copy}</p></div>
             <p>本报告选用北京市官方年度发布中的真实项目，通过实施方式、开放利用和公众体验等维度记录名城保护进展。</p>
             <h3>当前案例资料概况</h3>
             <p>已归集 ${periodCases.length} 个阶段案例，覆盖 ${new Set(periodCases.map((item) => item.theme)).size} 类工作主题。</p>
@@ -1542,9 +1924,6 @@ function buildCaseReportHtml(periodCases) {
 }
 
 function buildReportHtml(current, records, periodCases) {
-  if (state.scene === "cases") {
-    return buildCaseReportHtml(periodCases);
-  }
   const selectedCases = periodCases.slice(0, 4);
   const caseMarkup = selectedCases.length
     ? selectedCases.map((item) => `<article class="case"><span>${item.year} / ${item.theme} / ${item.location}</span><h3>${item.title}</h3><p>${item.summary}</p><p><strong>阶段成效：</strong>${item.result}</p></article>`).join("")
@@ -1568,27 +1947,27 @@ function buildReportHtml(current, records, periodCases) {
           </section>
           <section class="page">
             <h2>一、核心摘要</h2>
-            <div class="summary-box"><p>${dom.summaryCopy.textContent}</p></div>
-            <p>${dom.summaryInsight.textContent}</p>
+            <div class="summary-box"><p>${summaryContent.copy}</p></div>
+            <p>${summaryContent.insight}</p>
             <div class="kpis">
-              <div class="kpi"><span>历史建筑</span><strong>${formatInteger(current?.historicBuildings || 0)} 处/栋</strong></div>
-              <div class="kpi"><span>历史文化街区</span><strong>${formatInteger(current?.historicDistricts || 0)} 片</strong></div>
-              <div class="kpi"><span>中国传统村落</span><strong>${formatInteger(current?.traditionalVillages || 0)} 处</strong></div>
-              <div class="kpi"><span>传统地名</span><strong>${formatInteger(current?.traditionalPlaceNames || 0)} 个</strong></div>
+              <div class="kpi"><span>传统地名</span><strong>${formatMetricValue(current?.traditionalPlaceNames)} 个</strong></div>
+              <div class="kpi"><span>世界文化遗产</span><strong>${formatMetricValue(current?.worldHeritage)} 项</strong></div>
+              <div class="kpi"><span>历史建筑</span><strong>${formatMetricValue(current?.historicBuildings)} 处/栋</strong></div>
+              <div class="kpi"><span>历史文化街区</span><strong>${formatMetricValue(current?.historicDistricts)} 片</strong></div>
             </div>
           </section>
           <section class="page">
             <h2>二、保护对象家底</h2>
             <p>本节指标来自北京市规划和自然资源委员会发布的年度名城保护大事记及保护对象名录。不同保护对象采用不同计量单位，不进行合计或简单相加。</p>
             <h3>存量数据（截至 ${current?.asOf || "最新版本"}）</h3>
-            <p>世界文化遗产 ${current?.worldHeritage || 0} 项；全国重点文物保护单位 ${current?.nationalProtected || 0} 处；北京市文物保护单位 ${current?.municipalProtected || 0} 处；历史建筑 ${formatInteger(current?.historicBuildings || 0)} 处/栋；历史文化街区 ${current?.historicDistricts || 0} 片；中国传统村落 ${current?.traditionalVillages || 0} 处；传统地名 ${formatInteger(current?.traditionalPlaceNames || 0)} 个。</p>
+            <p>世界文化遗产 ${formatMetricValue(current?.worldHeritage)} 项；全国重点文物保护单位 ${formatMetricValue(current?.nationalProtected)} 处；北京市文物保护单位 ${formatMetricValue(current?.municipalProtected)} 处；历史建筑 ${formatMetricValue(current?.historicBuildings)} 处/栋；历史文化街区 ${formatMetricValue(current?.historicDistricts)} 片；中国传统村落 ${formatMetricValue(current?.traditionalVillages)} 处；传统地名 ${formatMetricValue(current?.traditionalPlaceNames)} 个。</p>
             <h3>名录变化观察</h3>
             <p>与 2024 年版名录相比，传统地名由 1,578 个增至 2,045 个；历史建筑、历史文化街区和世界文化遗产等指标在公开快照中保持不变。</p>
           </section>
           <section class="page">
             <h2>三、分主题成效</h2>
             ${themes.map((theme, index) => {
-              return `<h3>${index + 1}. ${theme.name}</h3><p>${theme.description} 官方名录记录 ${formatInteger(current?.[theme.key] || 0)} ${theme.unit}。</p>`;
+              return `<h3>${index + 1}. ${theme.name}</h3><p>${theme.description} 官方名录记录 ${theme.key ? formatMetricValue(current?.[theme.key]) : "—"} ${theme.unit}。</p>`;
             }).join("")}
           </section>
           <section class="page">
@@ -1620,11 +1999,47 @@ function attachEvents() {
     button.addEventListener("click", () => selectPreset(button.dataset.period));
   });
 
-  dom.sceneButtons.forEach((button) => {
-    button.addEventListener("click", () => setScene(button.dataset.scene));
+  dom.classificationButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      state.classification = button.dataset.classification;
+      if (state.classification === "type") state.regionFilter = null;
+      renderAll();
+    });
   });
 
-  dom.applyButton.addEventListener("click", applyCustomRange);
+  dom.trendViewButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      state.trendView = button.dataset.trendView;
+      renderAll();
+    });
+  });
+
+  dom.themeGrid.addEventListener("click", (event) => {
+    const modeButton = event.target.closest("[data-map-mode]");
+    if (modeButton) {
+      state.regionMapMode = modeButton.dataset.mapMode;
+      renderAll();
+      return;
+    }
+    const card = event.target.closest("[data-region-id]");
+    if (!card) return;
+    state.regionFilter = state.regionFilter === card.dataset.regionId ? null : card.dataset.regionId;
+    renderAll();
+  });
+
+  dom.themeGrid.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    const card = event.target.closest("[data-region-id]");
+    if (!card) return;
+    event.preventDefault();
+    state.regionFilter = state.regionFilter === card.dataset.regionId ? null : card.dataset.regionId;
+    renderAll();
+  });
+
+  dom.caseRegionLabel.addEventListener("click", () => {
+    state.regionFilter = null;
+    renderAll();
+  });
 
   dom.caseFilters.addEventListener("click", (event) => {
     const button = event.target.closest("[data-filter]");
@@ -1634,6 +2049,16 @@ function attachEvents() {
       chip.classList.toggle("active", chip === button);
     });
     renderCases(getPeriodCases());
+  });
+
+  document.querySelectorAll(".plan-filter").forEach((button) => {
+    button.addEventListener("click", () => {
+      state.planFilter = button.dataset.planFilter;
+      document.querySelectorAll(".plan-filter").forEach((item) => {
+        item.classList.toggle("active", item === button);
+      });
+      renderPlanTargets();
+    });
   });
 
   dom.caseGrid.addEventListener("click", (event) => {
@@ -1709,7 +2134,7 @@ function attachEvents() {
 
 function initReveal() {
   const targets = [
-    ...document.querySelectorAll(".summary-section, .metrics-section, .analysis-section, .themes-section, .cases-section, .report-section, .sources-section")
+    ...document.querySelectorAll(".analysis-section, .themes-section, .plan-section, .cases-section, .report-section, .sources-section")
   ];
   targets.forEach((target) => target.classList.add("reveal"));
 

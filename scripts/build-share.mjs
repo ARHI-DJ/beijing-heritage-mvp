@@ -10,16 +10,23 @@ const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
 const favicon = fs.readFileSync(path.join(root, "favicon.svg"));
 const app = fs.readFileSync(path.join(root, "app.js"), "utf8").replaceAll("</script>", "<\\/script>");
 const exporters = fs.readFileSync(path.join(root, "exporters.js"), "utf8").replaceAll("</script>", "<\\/script>");
+const beijingDistricts = fs.readFileSync(path.join(root, "assets", "beijing-districts.svg"));
 
 const caseImages = [
   "tongxinghe.jpg",
   "wanping.jpg",
   "xinglong.jpg",
   "xiannongtan.jpg",
-  "zhengyangmen.jpg"
+  "zhengyangmen.jpg",
+  "zhengyici.jpg",
+  "mengzang.jpg",
+  "three-buildings.jpg",
+  "shencang.jpg"
 ];
 
 let bundledApp = app;
+const districtDataUrl = `data:image/svg+xml;base64,${beijingDistricts.toString("base64")}`;
+bundledApp = bundledApp.replaceAll("assets/beijing-districts.svg", districtDataUrl);
 for (const imageName of caseImages) {
   const image = fs.readFileSync(path.join(root, "assets", "cases", imageName));
   const dataUrl = `data:image/jpeg;base64,${image.toString("base64")}`;

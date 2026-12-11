@@ -22,6 +22,7 @@
       <nav class="main-nav" aria-label="主导航">
         <a class="active" href="#overview">成效看板</a>
         <a href="#themes">对象家底</a>
+        <a href="#plan">十五五目标</a>
         <a href="#cases">名城案例</a>
         <a href="#report">报告中心</a>
       </nav>
@@ -56,8 +57,8 @@
             <span class="meta-divider"></span>
             <span id="heroSummary">官方数据截至 2025.12</span>
           </div>
-          <a class="primary-link" href="#analysis">
-            查看本时段数据
+          <a class="primary-link" href="#detail">
+            查看年度详情
             <span class="link-arrow" aria-hidden="true">→</span>
           </a>
         </div>
@@ -88,32 +89,89 @@
         </div>
       </section>
 
-      <section class="control-dock" aria-label="时段与场景筛选">
+      <section class="source-banner" aria-labelledby="sourceBannerTitle">
+        <div class="source-banner-label">
+          <span class="source-banner-mark" aria-hidden="true">源</span>
+          <div>
+            <span id="sourceBannerTitle">数据来源</span>
+            <strong>北京市规划和自然资源委员会</strong>
+          </div>
+        </div>
+        <p>
+          指标取自 2022—2025 年度北京市官方年度发布及保护对象名录，
+          各期以对应官方快照注明的截止日期为准；案例取自北京市官方年度发布。
+        </p>
+        <div class="source-banner-links">
+          <span>官方原文</span>
+          <a id="sourceYearPageLink" href="https://ghzrzyw.beijing.gov.cn/zhengwuxinxi/tzgg/sj/202606/t20260609_4692663.html" target="_blank" rel="noopener noreferrer">2025 年度发布页 ↗</a>
+          <a id="sourceYearPdfLink" href="https://ghzrzyw.beijing.gov.cn/zhengwuxinxi/tzgg/sj/202606/P020260609539051965696.pdf" target="_blank" rel="noopener noreferrer">保护对象名录 PDF ↗</a>
+        </div>
+      </section>
+
+      <section class="analysis-section content-section" id="analysis" aria-labelledby="analysisTitle">
+        <div class="section-heading">
+          <div>
+            <div class="section-kicker">整体趋势</div>
+            <h2 id="analysisTitle">这几年，哪些指标变了？</h2>
+          </div>
+          <div class="chart-legend" aria-label="图例">
+            <span><i class="legend-mark line"></i>以 2023 完整名录为基期</span>
+            <span>最新至 2025</span>
+          </div>
+        </div>
+
+        <div class="analysis-grid">
+          <article class="panel trend-panel" id="trendPanel">
+            <div class="panel-header">
+              <div>
+                <span class="panel-label">名录趋势</span>
+                <h3 id="trendTitle">传统地名保护名录变化</h3>
+              </div>
+              <div class="trend-controls">
+                <div class="trend-switch" role="group" aria-label="切换整体看板视角">
+                  <button class="trend-view-button active" data-trend-view="type" type="button">11 类变化</button>
+                  <button class="trend-view-button" data-trend-view="region" type="button">区域趋势</button>
+                </div>
+                <span class="panel-unit" id="trendCaption">官方名录 · 截至 2025.12</span>
+              </div>
+            </div>
+            <div class="chart-wrap" id="trendChart" aria-live="polite"></div>
+            <div class="chart-footnote">
+              <span class="footnote-dot"></span>
+              <span id="chartFootnoteText">各类保护对象的认定单位和统计范围不同，条形采用平方根比例，仅用于同屏观察数量级，不能相加。</span>
+              <a class="chart-source-link" id="chartSourceLink" href="https://ghzrzyw.beijing.gov.cn/zhengwuxinxi/tzgg/sj/202606/P020260609539051965696.pdf" target="_blank" rel="noopener noreferrer">
+                来源：2025 年度保护对象名录 ↗
+              </a>
+            </div>
+          </article>
+
+        </div>
+
+      </section>
+
+      <section class="control-dock" id="detail" aria-label="年度与分类筛选">
         <div class="dock-row">
-          <div class="preset-group" role="group" aria-label="快捷时段">
-            <button class="preset-button active" data-period="1y" type="button">近一年</button>
-            <button class="preset-button" data-period="3y" type="button">近三年</button>
-            <button class="preset-button" data-period="5y" type="button">近五年</button>
+          <div class="preset-group" role="group" aria-label="选择年度">
+            <button class="preset-button active" data-period="2025" type="button">2025</button>
+            <button class="preset-button" data-period="2024" type="button">2024</button>
+            <button class="preset-button" data-period="2023" type="button">2023</button>
+            <button class="preset-button" data-period="2022" type="button">2022</button>
           </div>
 
-          <div class="custom-range">
-            <label>
-              <span class="sr-only">开始日期</span>
-              <input id="startDate" type="date" min="2022-01-01" max="2025-12-31" value="2025-01-01" />
-            </label>
-            <span class="range-dash" aria-hidden="true">—</span>
-            <label>
-              <span class="sr-only">结束日期</span>
-              <input id="endDate" type="date" min="2022-01-01" max="2025-12-31" value="2025-12-31" />
-            </label>
-            <button class="apply-button" id="applyDate" type="button">应用</button>
+          <div class="year-context">
+            <span>年度详情</span>
+            <strong id="selectedYearLabel">2025</strong>
+            <small id="selectedYearCoverage">完整快照</small>
           </div>
 
-          <div class="scene-switch" role="group" aria-label="资料场景">
-            <span class="scene-label">浏览视图</span>
-            <button class="scene-button active" data-scene="data" type="button">官方指标</button>
-            <button class="scene-button" data-scene="cases" type="button">官方案例</button>
+          <div class="dock-classification">
+            <span>分类视角</span>
+            <div class="classification-tabs" role="group" aria-label="选择分类视角">
+              <button class="classification-tab active" data-classification="type" type="button" aria-pressed="true">11 类保护对象</button>
+              <button class="classification-tab" data-classification="region" type="button" aria-pressed="false">重点区域</button>
+            </div>
           </div>
+
         </div>
 
         <div class="dock-meta">
@@ -126,124 +184,77 @@
         </div>
       </section>
 
-      <section class="source-banner" aria-labelledby="sourceBannerTitle">
-        <div class="source-banner-label">
-          <span class="source-banner-mark" aria-hidden="true">源</span>
-          <div>
-            <span id="sourceBannerTitle">数据来源</span>
-            <strong>北京市规划和自然资源委员会</strong>
-          </div>
-        </div>
-        <p>
-          指标取自 2022—2025 年度北京市官方年度发布及保护对象名录，
-          各期数据截至对应年度年末；案例取自北京市官方年度发布。
-        </p>
-        <div class="source-banner-links">
-          <span>官方原文</span>
-          <a href="https://ghzrzyw.beijing.gov.cn/zhengwuxinxi/tzgg/sj/202606/t20260609_4692663.html" target="_blank" rel="noopener noreferrer">2025 年度发布页 ↗</a>
-          <a href="https://ghzrzyw.beijing.gov.cn/zhengwuxinxi/tzgg/sj/202606/P020260609539051965696.pdf" target="_blank" rel="noopener noreferrer">保护对象名录 PDF ↗</a>
-        </div>
-      </section>
-
-      <section class="summary-section content-section" aria-labelledby="summaryTitle">
-            <div class="section-kicker">数据摘要</div>
-        <div class="summary-grid">
-          <div>
-            <h2 id="summaryTitle">名城保护家底，清晰可查</h2>
-            <p class="summary-copy" id="summaryCopy">
-              本页数据来自北京市规划和自然资源委员会发布的年度名城保护大事记及保护对象名录。指标展示官方认定和公布的存量家底，不与项目数量或投资额混算。
-            </p>
-          </div>
-          <div class="summary-note">
-            <p id="summaryInsight">
-              截至 2025 年 12 月，北京共有世界文化遗产 8 项、
-              历史建筑 1,056 处/栋、历史文化街区 49 片。
-            </p>
-            <span class="note-caption">依据官方名录快照自动汇总</span>
-          </div>
-        </div>
-      </section>
-
-      <section class="metrics-section content-section" aria-label="核心指标">
-        <div class="metric-grid" id="metricGrid"></div>
-      </section>
-
-      <section class="analysis-section content-section" id="analysis" aria-labelledby="analysisTitle">
-        <div class="section-heading">
-          <div>
-            <div class="section-kicker">保护对象</div>
-            <h2 id="analysisTitle">保护对象家底</h2>
-          </div>
-          <div class="chart-legend" aria-label="图例">
-            <span><i class="legend-mark line"></i>官方名录数据</span>
-            <span><i class="legend-mark area"></i>截至 2025.12</span>
-          </div>
-        </div>
-
-        <div class="analysis-grid">
-          <article class="panel trend-panel" id="trendPanel">
-            <div class="panel-header">
-              <div>
-                <span class="panel-label">存量结构</span>
-                <h3 id="trendTitle">保护对象存量结构</h3>
-              </div>
-              <span class="panel-unit" id="trendCaption">官方名录 · 截至 2025.12</span>
-            </div>
-            <div class="chart-wrap" id="trendChart" aria-live="polite"></div>
-            <div class="chart-footnote">
-              <span class="footnote-dot"></span>
-              <span id="chartFootnoteText">各类保护对象的认定单位和统计范围不同，条形采用平方根比例，仅用于同屏观察数量级，不能相加。</span>
-              <a class="chart-source-link" id="chartSourceLink" href="https://ghzrzyw.beijing.gov.cn/zhengwuxinxi/tzgg/sj/202606/P020260609539051965696.pdf" target="_blank" rel="noopener noreferrer">
-                来源：2025 年度保护对象名录 ↗
-              </a>
-            </div>
-          </article>
-
-          <aside class="panel insight-panel">
-            <div class="insight-topline">
-              <span>阶段观察</span>
-              <span>官方名录</span>
-            </div>
-            <div class="insight-number">
-              <strong id="growthNumber">+467</strong>
-              <span>传统地名较上一版名录</span>
-            </div>
-            <p class="insight-copy" id="insightCopy">
-              传统地名由 1,578 个增至 2,045 个，反映保护对象认定与名录更新持续推进。
-            </p>
-            <div class="insight-rule"></div>
-            <div class="district-title">
-              <span>官方资料来源</span>
-              <span>可追溯</span>
-            </div>
-            <div class="district-bars" id="districtBars"></div>
-          </aside>
-        </div>
-
-        <div class="no-data-panel panel" id="noDataPanel" hidden>
-          <div class="no-data-copy">
-            <span class="panel-label">资料模式</span>
-            <h3>本时段指标尚未完整归集</h3>
-            <p>
-              页面已切换为案例成效展示。正式版将保留时段口径，并以案例、图片和来源说明补充阶段工作。
-            </p>
-          </div>
-          <div class="no-data-mosaic" id="miniCaseMosaic"></div>
-        </div>
-      </section>
-
       <section class="themes-section content-section" id="themes" aria-labelledby="themesTitle">
         <div class="section-heading themes-heading">
           <div>
             <div class="section-kicker">分类数据</div>
-            <h2 id="themesTitle">五类保护对象</h2>
+            <h2 id="themesTitle">11 类保护对象</h2>
           </div>
-          <p>
-            以官方公开名录为准，展示世界遗产、文保单位、历史建筑、历史文化街区和传统村落的存量数据。
-            <a class="section-source-link" href="https://ghzrzyw.beijing.gov.cn/zhengwuxinxi/tzgg/sj/202606/P020260609539051965696.pdf" target="_blank" rel="noopener noreferrer">查看保护对象名录 ↗</a>
-          </p>
+          <div class="classification-copy">
+            <p id="classificationNote">
+              严格依据《北京历史文化名城保护条例》第十四条，展示 11 类法定保护对象。
+            </p>
+            <a class="section-source-link" id="classificationSourceLink" href="https://www.beijing.gov.cn/zhengce/dfxfg/202102/t20210207_2278719.html" target="_blank" rel="noopener noreferrer">查看分类依据 ↗</a>
+          </div>
         </div>
         <div class="theme-grid" id="themeGrid"></div>
+      </section>
+
+      <section class="plan-section content-section" id="plan" aria-labelledby="planTitle">
+        <div class="plan-heading">
+          <div>
+            <div class="section-kicker">规划目标</div>
+            <h2 id="planTitle">十五五保护目标</h2>
+            <p>
+              以 2025 年为规划基期，对照 2030 年目标，展示《北京市“十五五”时期历史文化名城保护发展规划》
+              提出的 11 项主要指标。
+            </p>
+          </div>
+          <a class="plan-source-button" href="https://ghzrzyw.beijing.gov.cn/zhengwuxinxi/zcwj/qtwj/202610/t20261030_4925715.html" target="_blank" rel="noopener noreferrer">
+            查看规划原文
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <div class="plan-timeline" aria-label="规划时间轴">
+          <div>
+            <span>规划基期</span>
+            <strong>2025</strong>
+            <small>保护对象家底</small>
+          </div>
+          <div class="plan-timeline-line" aria-hidden="true"></div>
+          <div>
+            <span>实施期</span>
+            <strong>2026—2030</strong>
+            <small>五年保护与利用任务</small>
+          </div>
+          <div class="plan-timeline-line" aria-hidden="true"></div>
+          <div>
+            <span>目标年</span>
+            <strong>2030</strong>
+            <small>目标方向与量化成果</small>
+          </div>
+        </div>
+
+        <div class="plan-toolbar">
+          <div class="plan-filters" role="group" aria-label="规划指标类型">
+            <button class="plan-filter active" data-plan-filter="all" type="button">全部指标</button>
+            <button class="plan-filter" data-plan-filter="growth" type="button">增长目标</button>
+            <button class="plan-filter" data-plan-filter="ratio" type="button">比例目标</button>
+            <button class="plan-filter" data-plan-filter="cumulative" type="button">五年累计</button>
+          </div>
+          <span id="planCount">11 项指标</span>
+        </div>
+
+        <div class="plan-chart" id="planGrid"></div>
+
+        <div class="plan-note">
+          <span>说明</span>
+          <p>
+            “增加”为预期性目标，不计算虚构完成率；五年累计指标展示规划期任务量。
+            规划执行进展需在 2026—2030 年官方年度数据发布后逐步补充。
+          </p>
+        </div>
       </section>
 
       <section class="cases-section content-section" id="cases" aria-labelledby="casesTitle">
@@ -253,7 +264,7 @@
             <h2 id="casesTitle">官方发布的名城案例</h2>
           </div>
           <div class="case-counter">
-            <strong id="caseCount">05</strong>
+            <strong id="caseCount">10</strong>
             <span>个官方案例</span>
           </div>
         </div>
@@ -263,6 +274,7 @@
           <button class="filter-chip" data-filter="保护更新" type="button">保护更新</button>
           <button class="filter-chip" data-filter="活化利用" type="button">活化利用</button>
           <button class="filter-chip" data-filter="文化传播" type="button">文化传播</button>
+          <button class="case-region-label" id="caseRegionLabel" type="button" hidden></button>
         </div>
 
         <div class="case-grid" id="caseGrid"></div>

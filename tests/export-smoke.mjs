@@ -33,10 +33,10 @@ const model = {
   summary: "数据来自北京市规划和自然资源委员会公开发布的年度名城保护大事记及保护对象名录。",
   insight: "截至2025年12月，北京共有世界文化遗产8项、历史建筑1056处/栋、历史文化街区49片。",
   metrics: [
+    { label: "传统地名", value: "2,045", unit: "个" },
+    { label: "世界文化遗产", value: "8", unit: "项" },
     { label: "历史建筑", value: "1,056", unit: "处/栋" },
-    { label: "历史文化街区", value: "49", unit: "片" },
-    { label: "中国传统村落", value: "26", unit: "处" },
-    { label: "传统地名", value: "2,045", unit: "个" }
+    { label: "历史文化街区", value: "49", unit: "片" }
   ],
   metricTitle: "官方保护对象",
   metricNote: "名录数据截至2025年12月；不同对象类型单位不同，不作合计。",
@@ -58,11 +58,17 @@ const model = {
   growthLabel: "+467",
   growthDescription: "传统地名由1578个增至2045个。",
   themes: [
-    { name: "世界文化遗产", value: 8, unit: "项", description: "北京世界文化遗产数量。" },
-    { name: "文物保护单位", value: 135, unit: "处", description: "全国重点文物保护单位135处。" },
-    { name: "历史建筑", value: 1056, unit: "处/栋", description: "历史建筑保护名录。" },
-    { name: "历史文化街区", value: 49, unit: "片", description: "历史文化街区保护名录。" },
-    { name: "中国传统村落", value: 26, unit: "处", description: "中国传统村落数量。" }
+    { name: "世界遗产", value: 8, unit: "项", description: "世界文化遗产数量。" },
+    { name: "文物", value: 392, unit: "处", description: "全国重点与市级文物保护单位合计。" },
+    { name: "历史建筑和革命史迹", value: 1056, unit: "处/栋", description: "历史建筑数量。" },
+    { name: "历史文化街区、特色地区和地下文物埋藏区", value: 49, unit: "片", description: "历史文化街区数量。" },
+    { name: "历史文化名镇、名村和传统村落", value: 26, unit: "处", description: "中国传统村落数量。" },
+    { name: "历史河湖水系和水文化遗产", value: 13, unit: "处", description: "水利遗产数量。" },
+    { name: "山水格局和城址遗存", value: "—", unit: "", description: "定性保护对象。" },
+    { name: "传统胡同、历史街巷和传统地名", value: 2045, unit: "个", description: "传统地名数量。" },
+    { name: "风景名胜、历史名园和古树名木", value: 25, unit: "处", description: "历史名园数量。" },
+    { name: "非物质文化遗产", value: 303, unit: "项", description: "市级非遗代表性项目。" },
+    { name: "法律、法规规定的其他保护对象", value: 274, unit: "家", description: "北京老字号数量。" }
   ],
   cases: [
     {
